@@ -177,6 +177,8 @@ StorageStatus storage_load_accounts(Bank *bank, const char *path,
     if (error_line != NULL) {
         *error_line = 0;
     }
+
+    bank->account_count = 0;
     file = fopen(path, "rb");
     if (file == NULL) {
         return STORAGE_OPEN_ERROR;

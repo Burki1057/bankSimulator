@@ -39,6 +39,8 @@ static void reject(const char *id, const char *content, size_t bad_line)
 int main(void)
 {
     size_t line = 0;
+    char content[600];
+    char big[301];
 
     check("TC-L01", load(HEADER "00001,Ahmet,A,1500.00,SP,0\n"
                          "00003,Ayse,D,50.00,NP,2\n", &line) == STORAGE_OK
@@ -75,6 +77,21 @@ int main(void)
     reject("TC-L18", HEADER "00001,Ahmet,A,1.00,SP,0\n"
                      "00001,Ayse,A,1.00,SP,0\n", 3);
     reject("TC-L19", HEADER "00001,Ahmet,A,1.00,SP,0\n\n", 3);
+
+    memset(big, 'A', 300);
+    big[300] = '\0';
+    snprintf(content, sizeof content, HEADER "00001,%s,A,1.00,SP,0\n", big);
+    reject("TC-L20", content, 2);
+
+    memset(big, 0x80, 81);
+    big[0] = 'A';
+    big[81] = '\0';
+    snprintf(content, sizeof content, HEADER "00001,%s,A,1.00,SP,0\n", big);
+    reject("TC-L21", content, 2);
+
+    check("TC-L22", load(HEADER "00001,Ahmet,A,1.00,SP,0\n", &line) == STORAGE_OK
+          && storage_load_accounts(&bank, TMP, &line) == STORAGE_OK
+          && bank.account_count == 1);
 
     remove(TMP);
     printf("Failures: %d\n", failures);
