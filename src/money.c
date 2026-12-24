@@ -6,9 +6,11 @@ static int is_digit(char c) { return c >= '0' && c <= '9'; }
 int parse_amount(const char *s, long *kurus) {
     long lira = 0, kr = 0;
     int i = 0;
+    if (!s || !kurus) return 0;
     if (!is_digit(s[0])) return 0;
     while (is_digit(s[i])) {
-        if (lira < 100000000L) lira = lira * 10 + (s[i] - '0');  // avoid overflow
+        lira = lira * 10 + (s[i] - '0');
+        if (lira > 99999L) return 0;
         i++;
     }
     if (s[i] == '.') {
