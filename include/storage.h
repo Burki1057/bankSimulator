@@ -27,7 +27,7 @@ typedef enum {
 /**
  * Loads accounts.csv into a zero-initialised bank (FS-01).
  *
- * A header-only file is valid. LF and CRLF line endings are accepted.
+ * A header-only file is valid. LF, CRLF and a UTF-8 BOM are accepted.
  * Format errors: wrong header, wrong field count, a value that breaks
  * GR-01 to GR-03, money without two decimals, duplicate account number.
  * On any failure no partly loaded account remains.
