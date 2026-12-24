@@ -7,9 +7,10 @@
 #include <string.h>
 
 #define HISTORY_INITIAL_CAPACITY 16
-#define LINE_SIZE      256   
+#define LINE_SIZE      256  
 #define ACCOUNT_FIELDS 6
 #define ACCOUNTS_HEADER "account_id,owner,status,balance,plan,transaction_count"
+#define PATH_SIZE      512
 
 bool history_add(Bank *bank, const Transaction *transaction)
 {
@@ -21,7 +22,7 @@ bool history_add(Bank *bank, const Transaction *transaction)
                                      new_capacity * sizeof *grown);
 
         if (grown == NULL) {
-            return false; 
+            return false;   
         }
         bank->history = grown;
         bank->history_capacity = new_capacity;
@@ -178,7 +179,7 @@ StorageStatus storage_load_accounts(Bank *bank, const char *path,
         *error_line = 0;
     }
 
-    bank->account_count = 0;
+    bank->account_count = 0;   /* a new load replaces the old list */
     file = fopen(path, "rb");
     if (file == NULL) {
         return STORAGE_OPEN_ERROR;
@@ -220,5 +221,165 @@ StorageStatus storage_load_accounts(Bank *bank, const char *path,
             *error_line = line_number;
         }
     }
+    return status;
+}
+
+typedef void (*WriteRows)(FILE *file, const Bank *bank);
+
+static void write_money(FILE *file, Kurus value)
+{
+    fprintf(file, "%ld.%02ld", value / 100, value % 100);
+}
+
+static void write_accounts(FILE *file, const Bank *bank)
+{
+    static const Account *by_id[ACCOUNT_ID_MAX + 1];
+    size_t i;
+    int id;
+
+    memset(by_id, 0, sizeof by_id);
+    for (i = 0; i < bank->account_count; i++) {
+        if (bank->accounts[i].status == ACCOUNT_ACTIVE
+                || bank->accounts[i].status == ACCOUNT_DISABLED) {
+            by_id[bank->accounts[i].id] = &bank->accounts[i];
+        }
+    }
+
+    fputs(ACCOUNTS_HEADER "\n", file);
+    for (id = 1; id <= ACCOUNT_ID_MAX; id++) {
+        const Account *a = by_id[id];
+
+        if (a != NULL) {
+            fprintf(file, "%05d,%s,%c,", a->id, a->owner,
+                    a->status == ACCOUNT_ACTIVE ? 'A' : 'D');
+            write_money(file, a->balance);
+            fprintf(file, ",%s,%ld\n", a->plan == PLAN_SP ? "SP" : "NP",
+                    a->transaction_count);
+        }
+    }
+}
+
+static void write_history(FILE *file, const Bank *bank)
+{
+    static const char *const commands[] = {
+        "withdrawal", "transfer", "paybill", "deposit",
+        "create", "delete", "disable", "changeplan"
+    };
+    static const char *const companies[] = { "", "EC", "CQ", "FI" };
+    size_t i;
+
+    fputs("command,account_id,target_id,owner,amount,company\n", file);
+    for (i = 0; i < bank->history_count; i++) {
+        const Transaction *t = &bank->history[i];
+
+        fprintf(file, "%s,%05d,", commands[t->command], t->account_id);
+        if (t->command == CMD_TRANSFER) {
+            fprintf(file, "%05d", t->target_id);
+        }
+        fprintf(file, ",%s,", t->command == CMD_CREATE ? t->owner : "");
+        if (t->command <= CMD_CREATE) {     /* commands with an amount */
+            write_money(file, t->amount);
+        }
+        fprintf(file, ",%s\n",
+                t->command == CMD_PAYBILL ? companies[t->company] : "");
+    }
+}
+
+static bool make_path(char *out, const char *path, const char *suffix)
+{
+    int length = snprintf(out, PATH_SIZE, "%s%s", path, suffix);
+
+    return length >= 0 && length < PATH_SIZE;
+}
+
+static StorageStatus write_temp(const Bank *bank, const char *path,
+                                WriteRows write_rows)
+{
+    char temp[PATH_SIZE];
+    FILE *file;
+    bool failed;
+
+    if (!make_path(temp, path, ".tmp")) {
+        return STORAGE_OPEN_ERROR;
+    }
+    file = fopen(temp, "wb");
+    if (file == NULL) {
+        return STORAGE_OPEN_ERROR;
+    }
+    write_rows(file, bank);
+    failed = ferror(file) != 0;
+    if (fclose(file) != 0 || failed) {
+        remove(temp);
+        return STORAGE_WRITE_ERROR;
+    }
+    return STORAGE_OK;
+}
+
+static void discard_temp(const char *path)
+{
+    char temp[PATH_SIZE];
+
+    if (make_path(temp, path, ".tmp")) {
+        remove(temp);
+    }
+}
+
+static StorageStatus replace_file(const char *path)
+{
+    char temp[PATH_SIZE];
+    char backup[PATH_SIZE];
+    bool had_old;
+
+    if (!make_path(temp, path, ".tmp") || !make_path(backup, path, ".bak")) {
+        return STORAGE_WRITE_ERROR;
+    }
+    remove(backup);
+    had_old = rename(path, backup) == 0;
+    if (rename(temp, path) != 0) {
+        if (had_old) {
+            rename(backup, path);
+        }
+        remove(temp);
+        return STORAGE_WRITE_ERROR;
+    }
+    remove(backup);
+    return STORAGE_OK;
+}
+
+static StorageStatus save_file(const Bank *bank, const char *path,
+                               WriteRows write_rows)
+{
+    StorageStatus status = write_temp(bank, path, write_rows);
+
+    return status == STORAGE_OK ? replace_file(path) : status;
+}
+
+StorageStatus storage_save_accounts(const Bank *bank, const char *path)
+{
+    return save_file(bank, path, write_accounts);
+}
+
+StorageStatus storage_save_transactions(const Bank *bank, const char *path)
+{
+    return save_file(bank, path, write_history);
+}
+
+StorageStatus storage_save_session(const Bank *bank, const char *accounts_path,
+                                   const char *transactions_path)
+{
+    StorageStatus status = write_temp(bank, accounts_path, write_accounts);
+
+    if (status != STORAGE_OK) {
+        return status;
+    }
+    status = write_temp(bank, transactions_path, write_history);
+    if (status == STORAGE_OK) {
+        status = replace_file(accounts_path);
+    }
+    if (status == STORAGE_OK) {
+        return replace_file(transactions_path);
+    }
+    discard_temp(accounts_path);
+    discard_temp(transactions_path);
     return status;
 }

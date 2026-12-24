@@ -51,4 +51,12 @@ StorageStatus storage_save_accounts(const Bank *bank, const char *path);
  */
 StorageStatus storage_save_transactions(const Bank *bank, const char *path);
 
+/**
+ * Saves both files at logout. Neither file is replaced unless both new
+ * contents were written. If replacing the second file fails, the first
+ * one is already updated.
+ */
+StorageStatus storage_save_session(const Bank *bank, const char *accounts_path,
+                                   const char *transactions_path);
+
 #endif /* STORAGE_H */
