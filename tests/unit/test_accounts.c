@@ -88,15 +88,17 @@ static void test_create(void) {
     assert(account_create(&bank, &admin_session, 1, "Ahmet", -1L) == ACC_ERR_INVALID_BALANCE);
     assert(account_create(&bank, &admin_session, 1, "Ahmet", BALANCE_MAX + 1L) == ACC_ERR_INVALID_BALANCE);
 
-    
+    assert(account_create(&bank, &admin_session, 20, "Ahmet", 1L) == ACC_OK);
+    assert(account_create(&bank, &admin_session, 21, "Ahmet", BALANCE_MAX - 1L) == ACC_OK);
+
     assert(account_create(&bank, &admin_session, 1, "Ahmet", BALANCE_MIN) == ACC_OK);
     Account *a = account_find(&bank, 1);
     assert(a != NULL);
     assert(a->status == ACCOUNT_ACTIVE);
     assert(a->plan == PLAN_SP);
     assert(a->balance == 0L);
-    assert(a->transaction_count == 1);      /* FS-02 */
-    assert(a->created_this_session == true);  /* FR-06 */
+    assert(a->transaction_count == 1);     
+    assert(a->created_this_session == true);  
     assert(account_is_usable(a) == false);
     assert(g_last_tx.command == CMD_CREATE);
     assert(g_last_tx.account_id == 1);
