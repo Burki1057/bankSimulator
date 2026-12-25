@@ -17,12 +17,14 @@ typedef enum {
     TACTIONS_ERR_SESSION_LIMIT,        /* GR-04: oturum limiti aşımı */
     TACTIONS_ERR_INSUFFICIENT_FUNDS,   /* GR-03 + GR-05: ücret sonrası bakiye < 0 */
     TACTIONS_ERR_BALANCE_OVERFLOW,     /* GR-03 + GR-05: ücret sonrası bakiye > 99,999.99 TL */
-    TACTIONS_ERR_HISTORY_ALLOC
+    TACTIONS_ERR_HISTORY_ALLOC,
+    TACTIONS_ERR_ROLE_NOT_FOUND
 } TransactionStatus;
 
-TransactionStatus tactions_withdraw(Bank *bank,Session *session,  const char *ownerInput, const int *accountID, Kurus amountKurus);
-TransactionStatus tactions_deposit(Bank *bank, Session *session, const char *ownerInput, const int *accountID, Kurus amountKurus);
-TransactionStatus tactions_payBill(Bank *bank, Session *session, const char *ownerInput, const int *accountID, Company company, Kurus amountKurus);
-TransactionStatus tactions_transfer(Bank *bank,Session *session,  const char *ownerInput, const int *sourceID, const int *targetID, Kurus amountKurus);
+Kurus tactions_calculateFee(Plan plan);
+TransactionStatus tactions_withdrawal(Bank *bank,Session *session,  const char *ownerInput, const int accountID, Kurus amountKurus);
+TransactionStatus tactions_deposit(Bank *bank, Session *session, const char *ownerInput, const int accountID, Kurus amountKurus);
+TransactionStatus tactions_payBill(Bank *bank, Session *session, const char *ownerInput, const int accountID, Company company, Kurus amountKurus);
+TransactionStatus tactions_transfer(Bank *bank,Session *session,  const char *ownerInput, const int sourceID, const int targetID, Kurus amountKurus);
 
 #endif
