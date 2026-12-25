@@ -155,6 +155,18 @@ int main(void)
                      "paybill,00001,,,0.01,CQ\n"
                      "paybill,00001,,,2000.00,FI\n"));
 
+    {
+        char long_path[600];
+
+        memset(long_path, 'a', sizeof long_path - 1);
+        long_path[sizeof long_path - 1] = '\0';
+        check("TC-W15", storage_save_accounts(&bank, long_path)
+              == STORAGE_OPEN_ERROR);
+    }
+
+    check("TC-W16", storage_save_session(&bank, BAD, TRX)
+          == STORAGE_OPEN_ERROR);
+
     remove(ACC);
     remove(TRX);
     printf("Failures: %d\n", failures);
