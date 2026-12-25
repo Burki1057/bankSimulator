@@ -4,7 +4,7 @@
 | ID | Defect | Test | Fix | Result |
 |----|--------|------|-----|--------|
 | F-M1-01 | A second load appended the accounts again | TC-L22 | Reset account_count before loading | Failed before the fix, passes after |
-| F-M1-02 | An empty record (ACCOUNT_NONE) was saved as disabled | TC-W09 | Save only active and disabled accounts | Failed when the fix was reverted, passes with it |
+| F-M1-02 | An empty record (ACCOUNT_NONE) was saved as disabled | TC-W09 (TC-W11 also fails) | Save only active and disabled accounts | Failed when the fix was reverted, passes with it |
 
 Both defects were found during code review.
 
