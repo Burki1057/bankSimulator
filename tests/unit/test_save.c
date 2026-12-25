@@ -135,6 +135,26 @@ int main(void)
         check("TC-W11", file_is(ACC, accounts));
     }
 #endif
+
+    bank.account_count = 0;
+    check("TC-W12", storage_save_accounts(&bank, ACC) == STORAGE_OK
+          && file_is(ACC, ACC_HEADER));
+
+    add_account(99999, "Ali Can", ACCOUNT_ACTIVE, BALANCE_MAX, PLAN_NP, 0);
+    add_account(1, "Veli", ACCOUNT_ACTIVE, BALANCE_MIN, PLAN_SP, 0);
+    check("TC-W13", storage_save_accounts(&bank, ACC) == STORAGE_OK
+          && file_is(ACC, ACC_HEADER
+                     "00001,Veli,A,0.00,SP,0\n"
+                     "99999,Ali Can,A,99999.99,NP,0\n"));
+
+    bank.history_count = 0;
+    add_row(CMD_PAYBILL, 1, 0, "", 1, COMPANY_CQ);
+    add_row(CMD_PAYBILL, 1, 0, "", PAYBILL_LIMIT, COMPANY_FI);
+    check("TC-W14", storage_save_transactions(&bank, TRX) == STORAGE_OK
+          && file_is(TRX, TRX_HEADER
+                     "paybill,00001,,,0.01,CQ\n"
+                     "paybill,00001,,,2000.00,FI\n"));
+
     remove(ACC);
     remove(TRX);
     printf("Failures: %d\n", failures);
