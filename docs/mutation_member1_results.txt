@@ -1,0 +1,5 @@
+Baseline: all tests pass
+M1-D (decision) KILLED: FAIL TC-L03
+M1-S (statement) KILLED: FAIL TC-L18
+M1-V (value) KILLED: FAIL TC-L03
+Valid: 3, killed: 3

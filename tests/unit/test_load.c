@@ -93,6 +93,27 @@ int main(void)
           && storage_load_accounts(&bank, TMP, &line) == STORAGE_OK
           && bank.account_count == 1);
 
+        reject("TC-L23", HEADER "00001,Ahmet,A,1500,SP,0\n", 2);
+    reject("TC-L24", HEADER "00001,Ahmet,A,1.x0,SP,0\n", 2);
+    reject("TC-L25", HEADER "00001,Ahmet,A,1.000,SP,0\n", 2);
+    reject("TC-L26", HEADER "00001,Ahmet,A,1.00,SP,5x\n", 2);
+
+    {
+        static const char data[] = HEADER "00001,Ah\0met,A,1.00,SP,0\n";
+        FILE *file = fopen(TMP, "wb");
+
+        if (file != NULL) {
+            fwrite(data, 1, sizeof data - 1, file);
+            fclose(file);
+        }
+        memset(&bank, 0, sizeof bank);
+        check("TC-L27", storage_load_accounts(&bank, TMP, &line)
+              == STORAGE_FORMAT_ERROR && line == 2);
+    }
+
+    check("TC-L28", load("wrong\n", &line) == STORAGE_FORMAT_ERROR
+          && storage_load_accounts(&bank, TMP, NULL) == STORAGE_FORMAT_ERROR);
+
     remove(TMP);
     printf("Failures: %d\n", failures);
     return failures == 0 ? 0 : 1;
