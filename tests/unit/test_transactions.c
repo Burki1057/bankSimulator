@@ -269,6 +269,19 @@ int main(void)
     CHECK("TC-T14b", st == TACTIONS_ERR_SESSION_LIMIT &&
                      state_unchanged(500000L, 0, 50000L, 0, 0, 0L, 0L, 0L, 0L, 0L));
 
+    /* TC-T15: PayBill exact PAYBILL_LIMIT (200000L) boundary (Phase B) */
+    setup_env();
+    bank.accounts[0].balance = 500000L;
+    st = tactions_payBill(&bank, &session, NULL, 1, COMPANY_EC, 100000L);
+    CHECK("TC-T15a", st == TACTIONS_OK &&
+                     session.paid[COMPANY_EC] == 100000L);
+    st = tactions_payBill(&bank, &session, NULL, 1, COMPANY_EC, 100000L);
+    CHECK("TC-T15b", st == TACTIONS_OK &&
+                     bank.accounts[0].balance == 299990L &&
+                     bank.accounts[0].transaction_count == 2 &&
+                     session.paid[COMPANY_EC] == PAYBILL_LIMIT &&
+                     bank.history_count == 2);
+
     printf("Failures: %d\n", failures);
     bank_free(&bank);
     return failures == 0 ? 0 : 1;
