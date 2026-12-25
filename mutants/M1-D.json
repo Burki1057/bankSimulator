@@ -1,0 +1,2 @@
+{ "id": "M1-D", "author": "Member 1", "type": "decision",
+  "file": "src/storage.c", "find": "result > (max - digit) / 10", "replace": "result >= (max - digit) / 10" }

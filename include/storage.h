@@ -27,7 +27,7 @@ typedef enum {
 /**
  * Loads accounts.csv into a zero-initialised bank (FS-01).
  *
- * A header-only file is valid. LF and CRLF line endings are accepted.
+ * A header-only file is valid. LF, CRLF and a UTF-8 BOM are accepted.
  * Format errors: wrong header, wrong field count, a value that breaks
  * GR-01 to GR-03, money without two decimals, duplicate account number.
  * On any failure no partly loaded account remains.
@@ -50,5 +50,13 @@ StorageStatus storage_save_accounts(const Bank *bank, const char *path);
  * header is written.
  */
 StorageStatus storage_save_transactions(const Bank *bank, const char *path);
+
+/**
+ * Saves both files at logout. Neither file is replaced unless both new
+ * contents were written. If replacing the second file fails, the first
+ * one is already updated.
+ */
+StorageStatus storage_save_session(const Bank *bank, const char *accounts_path,
+                                   const char *transactions_path);
 
 #endif /* STORAGE_H */

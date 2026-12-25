@@ -1,0 +1,32 @@
+# Output Coverage
+
+## accounts.csv
+| ID | Output class | Test cases |
+|----|--------------|------------|
+| OC-A01 | Header only (no accounts) | TC-W12 |
+| OC-A02 | Status A and D | TC-W01 |
+| OC-A03 | Plan SP and NP | TC-W01 |
+| OC-A04 | Ascending order, five-digit numbers | TC-W01, TC-W13 |
+| OC-A05 | Lowest and highest balance | TC-W13 |
+| OC-A06 | Deleted and empty records not written | TC-W01, TC-W09 |
+
+## transactions.csv
+| ID | Output class | Test cases |
+|----|--------------|------------|
+| OC-T01 | Header only (no changes) | TC-W05 |
+| OC-T02 | withdrawal, transfer | TC-W03 |
+| OC-T03 | paybill with EC, CQ, FI | TC-W03, TC-W14 |
+| OC-T04 | deposit, create | TC-W04 |
+| OC-T05 | delete, disable, changeplan (empty fields) | TC-W04 |
+
+## Storage results
+| ID | Output class | Test cases |
+|----|--------------|------------|
+| OC-S01 | STORAGE_OK | TC-L01, TC-W01 |
+| OC-S02 | STORAGE_OPEN_ERROR | TC-L04, TC-W06 |
+| OC-S03 | STORAGE_FORMAT_ERROR | TC-L05 to TC-L21 |
+| OC-S04 | STORAGE_WRITE_ERROR | TC-W10 |
+
+## Console messages
+Pending: requires main.c. Success messages and each error class
+will be listed here and linked to system tests.
