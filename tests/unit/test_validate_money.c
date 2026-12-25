@@ -62,7 +62,7 @@ static void test_money(void) {
     kurus = -1;
     assert(parse_amount("99999.99", &kurus) == 1 && kurus == 9999999L);
 
-    // Gecersiz (kurus -1 olarak kalmali)
+    // Gecersiz 
     const char *invalid[] = {"", "abc", "-5.00", "+5.00", ".50", "100.", "100.123", "42949683"};
     for (int i = 0; i < 8; i++) {
         kurus = -1;
