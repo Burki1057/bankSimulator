@@ -11,6 +11,6 @@ Both defects were found during code review.
 ## GR-06: rejected operations change nothing
 | Situation | Expected | Test cases |
 |-----------|----------|------------|
-| Invalid accounts.csv | No account stays loaded | TC-L05 to TC-L21, TC-L23 to TC-L26 |
+| Invalid accounts.csv | No account stays loaded | TC-L05 to TC-L21, TC-L23 to TC-L27 |
 | The second file cannot be written at logout | accounts.csv is unchanged, no temporary file left | TC-W08 |
 | The target file cannot be replaced | Old content is kept | TC-W10, TC-W11 |
