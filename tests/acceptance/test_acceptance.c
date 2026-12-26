@@ -1,3 +1,9 @@
+/*
+ * tests/acceptance/test_acceptance.c
+ * Uye 3 (Burak) - Acceptance (Kabul) test paketi.
+ * Sartname Bolum 4.3 (Ahmet-Mehmet-Ayse), standart oturum limitleri,
+ * Admin muafiyeti/ucretleri ve EOF/iptal senaryolarini dogrular.
+ */
 #include <stdio.h>
 #include <string.h>
 
@@ -42,7 +48,7 @@ static int read_file_text(const char *path, char *buf, size_t cap) {
     return 1;
 }
 
-/* TC-A01: Spec Section 4.3 Ahmet-Mehmet-Ayse standard session acceptance test */
+/* TC-A01: Sartname Bolum 4.3 Ahmet-Mehmet-Ayse standart oturum kabul testi ve birebir CSV cikti kontrolu. */
 static void tc_a01(void) {
     const char *acc_path = "tmp_a01_accounts.csv";
     const char *tx_path = "tmp_a01_transactions.csv";
@@ -94,7 +100,7 @@ static void tc_a01(void) {
     report_tc("TC-A01", ok, "Spec Section 4.3 Ahmet-Mehmet-Ayse mismatch");
 }
 
-/* TC-A02: Standard customer session limits (500/1000/2000 per company, +0.01 rejected) */
+/* TC-A02: Standart musteri oturum limitleri (500/1000/sirket basi 2000 TL) ve +0.01 TL asim reddi. */
 static void tc_a02(void) {
     int ok = 1;
     reset_env();
@@ -132,7 +138,7 @@ static void tc_a02(void) {
     report_tc("TC-A02", ok, "standard session limits failed");
 }
 
-/* TC-A03: Admin unlimited session + mandatory SP/NP fee + owner verification */
+/* TC-A03: Admin oturumunda limit muafiyeti, zorunlu SP/NP ucret kesintisi ve sahip dogrulamasi. */
 static void tc_a03(void) {
     int ok = 1;
     reset_env();
@@ -166,7 +172,7 @@ static void tc_a03(void) {
     report_tc("TC-A03", ok, "admin unlimited/fee/owner verification failed");
 }
 
-/* TC-A04: Aborted session (no save -> disk untouched) & all-rejected session (header-only tx) */
+/* TC-A04: Logout oncesi EOF iptali (diskteki CSV degismez) ve tumu reddedilen oturum (yalnizca baslik). */
 static void tc_a04(void) {
     const char *acc_path = "tmp_a04_accounts.csv";
     const char *tx_path = "tmp_a04_transactions.csv";

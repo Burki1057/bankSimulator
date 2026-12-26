@@ -1,3 +1,9 @@
+/*
+ * tests/integration/test_integration.c
+ * Uye 3 (Burak) - Integration ve Gray-Box test paketi.
+ * storage.c, validate.c, money.c ve transactions.c modulleri arasindaki veri akisini,
+ * CSV yukleme/kaydetme dongusunu ve Gray-Box sinir degerlerini dogrular.
+ */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -49,7 +55,7 @@ static void write_file_text(const char *path, const char *text) {
     }
 }
 
-/* TC-I01: storage_load_accounts + validate + money + transactions + save + reload */
+/* TC-I01: CSV yukleme, string/tutar dogrulama, para cekme/yatirma, kaydetme ve yeniden yukleme entegrasyonu. */
 static void tc_i01(void) {
     const char *acc_path = "tmp_i01_accounts.csv";
     const char *tx_path = "tmp_i01_transactions.csv";
@@ -98,7 +104,7 @@ static void tc_i01(void) {
     report_tc("TC-I01", ok, "end-to-end load/validate/tx/save/reload mismatch");
 }
 
-/* TC-I02: parse_amount boundary strings & BALANCE_MAX exact ceiling */
+/* TC-I02: Gray-Box parse_amount sinir dizgileri ve deposit BALANCE_MAX tavan/tasma kontrolu. */
 static void tc_i02(void) {
     const char *acc_path = "tmp_i02_accounts.csv";
     const char *tx_path = "tmp_i02_transactions.csv";
@@ -131,7 +137,7 @@ static void tc_i02(void) {
     report_tc("TC-I02", ok, "BALANCE_MAX ceiling/overflow integration failed");
 }
 
-/* TC-I03: Transfer overflow rejection & storage_save_session omitting rejected commands */
+/* TC-I03: Transfer hedef tasma reddinin GR-06 ve FS-03.5 geregi transactions.csv'ye yazilmamasi. */
 static void tc_i03(void) {
     const char *acc_path = "tmp_i03_accounts.csv";
     const char *tx_path = "tmp_i03_transactions.csv";
@@ -168,7 +174,7 @@ static void tc_i03(void) {
     report_tc("TC-I03", ok, "transfer overflow / rejected omission failed");
 }
 
-/* TC-I04: PayBill integration with valid_company & transactions.csv columns */
+/* TC-I04: valid_company ile payBill ve transactions.csv sirket sutunu entegrasyonu. */
 static void tc_i04(void) {
     const char *acc_path = "tmp_i04_accounts.csv";
     const char *tx_path = "tmp_i04_transactions.csv";
@@ -197,7 +203,7 @@ static void tc_i04(void) {
     report_tc("TC-I04", ok, "payBill + transactions.csv integration failed");
 }
 
-/* TC-I05: Deleted & disabled accounts handling across storage + transactions */
+/* TC-I05: Pasif (D) ve silinmis hesaplarin transactions reddi ve CSV kayit filtresi (silinenler yazilmaz). */
 static void tc_i05(void) {
     const char *acc_path = "tmp_i05_accounts.csv";
     const char *tx_path = "tmp_i05_transactions.csv";
@@ -227,7 +233,7 @@ static void tc_i05(void) {
     report_tc("TC-I05", ok, "disabled/deleted account integration failed");
 }
 
-/* TC-I06: Invalid CSV load leaves Bank clean and rejects malformed inputs */
+/* TC-I06: Bozuk CSV yuklemesinde storage_load_accounts'un Bank yapisini temiz birakmasi. */
 static void tc_i06(void) {
     const char *bad_path = "tmp_i06_bad.csv";
     size_t err_line = 0;

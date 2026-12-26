@@ -17,17 +17,17 @@ Line coverage is used to estimate statement coverage, since `src/transactions.c`
 ## Lines not executed
 | Line | Code | Reason |
 |---|---|---|
-| 7 | `return NULL;` in `findAccountByID` | Infeasible: all public callers reject `bank == NULL` before calling `findAccountByID` |
-| 79 | `return TACTIONS_ERR_HISTORY_ALLOC;` (`withdrawal`) | Needs `realloc` memory fault injection in `history_add` |
-| 137 | `return TACTIONS_ERR_HISTORY_ALLOC;` (`deposit`) | Needs `realloc` memory fault injection in `history_add` |
-| 201 | `return TACTIONS_ERR_HISTORY_ALLOC;` (`payBill`) | Needs `realloc` memory fault injection in `history_add` |
-| 278 | `return TACTIONS_ERR_HISTORY_ALLOC;` (`transfer`) | Needs `realloc` memory fault injection in `history_add` |
+| 11 | `return NULL;` in `findAccountByID` | Infeasible: all public callers reject `bank == NULL` before calling `findAccountByID` |
+| 102 | `return TACTIONS_ERR_HISTORY_ALLOC;` (`withdrawal`) | Needs `realloc` memory fault injection in `history_add` |
+| 174 | `return TACTIONS_ERR_HISTORY_ALLOC;` (`deposit`) | Needs `realloc` memory fault injection in `history_add` |
+| 253 | `return TACTIONS_ERR_HISTORY_ALLOC;` (`payBill`) | Needs `realloc` memory fault injection in `history_add` |
+| 344 | `return TACTIONS_ERR_HISTORY_ALLOC;` (`transfer`) | Needs `realloc` memory fault injection in `history_add` |
 
 ## Branch outcomes not taken
 | Line | Outcomes | Reason |
 |---|---|---|
-| 6 | 1 (`bank == NULL` true) | Infeasible: public callers already return `TACTIONS_ERR_NOT_LOGGED_IN` when `bank == NULL` |
-| 78 | 1 (`!history_add(...)` true) | Needs `realloc` memory fault injection |
-| 136 | 1 (`!history_add(...)` true) | Needs `realloc` memory fault injection |
-| 200 | 1 (`!history_add(...)` true) | Needs `realloc` memory fault injection |
-| 277 | 1 (`!history_add(...)` true) | Needs `realloc` memory fault injection |
+| 10 | 1 (`bank == NULL` true) | Infeasible: public callers already return `TACTIONS_ERR_NOT_LOGGED_IN` when `bank == NULL` |
+| 101 | 1 (`!history_add(...)` true) | Needs `realloc` memory fault injection |
+| 173 | 1 (`!history_add(...)` true) | Needs `realloc` memory fault injection |
+| 252 | 1 (`!history_add(...)` true) | Needs `realloc` memory fault injection |
+| 343 | 1 (`!history_add(...)` true) | Needs `realloc` memory fault injection |

@@ -13,7 +13,7 @@ Baseline: all tests pass
 M1-D (decision) KILLED: FAIL TC-L03
 M1-S (statement) KILLED: FAIL TC-L18
 M1-V (value) KILLED: FAIL TC-L03
-M3-D (decision) KILLED: FAIL TC-T15b (line 279)
-M3-S (statement) KILLED: FAIL TC-T11 (line 217), FAIL TC-T20k (line 497), FAIL TC-T20l (line 504)
-M3-V (value) KILLED: FAIL TC-T01 (line 69), FAIL TC-T06 (line 131), FAIL TC-T08b (line 187), FAIL TC-T19h (line 420)
+M3-D (decision) KILLED: FAIL TC-T15b (line 298)
+M3-S (statement) KILLED: FAIL TC-T11 (line 235), FAIL TC-T20k (line 520), FAIL TC-T20l (line 527)
+M3-V (value) KILLED: FAIL TC-T01 (line 84), FAIL TC-T06 (line 146), FAIL TC-T08b (line 204), FAIL TC-T19h (line 443)
 Valid: 6, killed: 6

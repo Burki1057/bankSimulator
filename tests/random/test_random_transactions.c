@@ -1,3 +1,9 @@
+/*
+ * tests/random/test_random_transactions.c
+ * Uye 3 (Burak) - Sabit seed (20261225u) ile deterministik Random/Shotgun test paketi.
+ * 300 rastgele para islemi boyunca GR-06 (reddedilen islemde tam durum degismezligi)
+ * ve GR-03/FS-03 (bakiye sinirlari ve gecmis tutarliligi) degismezlerini dogrular.
+ */
 #include <stdint.h>
 #include <stdio.h>
 #include <string.h>
@@ -13,6 +19,7 @@ static int g_failures = 0;
 
 static uint32_t g_rng_state = 20261225u;
 
+/* Deterministik xorshift32 PRNG: tum platformlarda ayni sabit seed dizisini uretir. */
 static uint32_t next_u32(void) {
     uint32_t x = g_rng_state;
     x ^= x << 13;
@@ -70,6 +77,7 @@ static void init_random_bank(void) {
     strcpy(g_bank.accounts[4].owner, "Deleted");
 }
 
+/* Islem oncesi Bank ve Session durumunun bellek kopyasini alir (GR-06 karsilastirmasi icin). */
 static void snapshot_state(void) {
     memcpy(&g_snap_bank, &g_bank, sizeof(Bank));
     memcpy(&g_snap_session, &g_session, sizeof(Session));
@@ -97,6 +105,7 @@ static Kurus pick_amount(void) {
     return (Kurus)((r % 60000u) + 1u);
 }
 
+/* Rastgele secilen N adet para islemini calistirir; hata veya basari degismezlerini denetler. */
 static int run_shotgun(int iterations) {
     static const char *owners[] = { "Ali", "Veli", "Other", "" };
     int i;

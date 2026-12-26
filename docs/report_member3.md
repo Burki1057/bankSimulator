@@ -24,7 +24,7 @@ Gray-Box test selection rationale:
 | Lines executed (of 178) | 79.78% (142) | 97.19% (173) |
 | Branch outcomes taken (of 178) | 63.48% (113) | 97.19% (173) |
 
-Data flow analysis on `tactions_withdrawal` (`docs/data_flow_member3.md`) covers 3 variables (`expectedOwner` with multiple `Def`s at lines 45, 48, 52; `amountKurus`; `fee`) and satisfies all 5 criteria (`All-Defs`, `All-C-Uses/Some-P-Uses`, `All-P-Uses/Some-C-Uses`, `All-Uses`, `All-DU-Paths`) at 100% of feasible paths.
+Data flow analysis on `tactions_withdrawal` (`docs/data_flow_member3.md`) covers 3 variables (`expectedOwner` with multiple `Def`s at lines 63, 66, 70; `amountKurus`; `fee`) and satisfies all 5 criteria (`All-Defs`, `All-C-Uses/Some-P-Uses`, `All-P-Uses/Some-C-Uses`, `All-Uses`, `All-DU-Paths`) at 100% of feasible paths.
 
 ## Mutation Testing
 Member 3 created 3 single-change mutants: `M3-V` (`FEE_NP` -> `FEE_SP`), `M3-D` (`>` -> `>=` on `PAYBILL_LIMIT`), and `M3-S` (`target->transaction_count += 1;` -> `;`). In Phase A, `M3-D` survived; adding `TC-T15b` (exact `2000.00 TL` payBill boundary) killed it in Phase B.
