@@ -16,7 +16,6 @@ $sources = @(Get-ChildItem "$root\src\*.c" |
 $tests = @(Get-ChildItem "$root\tests\unit\test_*.c")
 $failed = 0
 
-Log "Test run: $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')"
 Log "Commit:   $(git -C $root rev-parse --short HEAD)"
 
 foreach ($test in $tests) {

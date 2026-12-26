@@ -113,6 +113,22 @@ int main(void)
 
     check("TC-L28", load("wrong\n", &line) == STORAGE_FORMAT_ERROR
           && storage_load_accounts(&bank, TMP, NULL) == STORAGE_FORMAT_ERROR);
+          
+    {
+        static const char data[] = HEADER "00001,Ahmet,A,1.00,SP,0\0junk\n";
+        FILE *file = fopen(TMP, "wb");
+
+        if (file != NULL) {
+            fwrite(data, 1, sizeof data - 1, file);
+            fclose(file);
+        }
+        memset(&bank, 0, sizeof bank);
+        check("TC-L29", storage_load_accounts(&bank, TMP, &line)
+              == STORAGE_FORMAT_ERROR && line == 2);
+    }
+
+    line = 99;
+    check("TC-L30", load(HEADER, &line) == STORAGE_OK && line == 0);
 
     remove(TMP);
     printf("Failures: %d\n", failures);

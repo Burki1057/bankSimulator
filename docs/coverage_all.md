@@ -1,7 +1,7 @@
 # Statement and Decision Coverage: all available modules
 
 Command: `powershell -ExecutionPolicy Bypass -File .\coverage.ps1`
-Tool: gcov 6.3.0 (MinGW). All unit tests in tests/unit. Date: 2026-12-26.
+Tool: gcov 6.3.0 (MinGW). All unit tests in tests/unit.
 
 | File | Lines executed | Branch outcomes taken |
 |---|---|---|

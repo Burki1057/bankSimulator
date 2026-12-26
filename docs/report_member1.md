@@ -12,7 +12,7 @@ Decisions not defined in the specification: a UTF-8 BOM and CRLF line
 endings are accepted; empty lines and duplicate account numbers are rejected.
 
 ## Test strategy
-48 unit tests: TC-S01 to S04 (session history), TC-L01 to L28 (loading),
+50 unit tests: TC-S01 to S04 (session history), TC-L01 to L30 (loading),
 TC-W01 to W16 (saving). Invalid files contain one fault each, so a failing
 test points to one check. Code knowledge and coverage results were used to
 add tests for branches that had not run. run_tests.ps1 builds and runs all
@@ -21,7 +21,7 @@ unit tests from a clean build folder with one command.
 ## Results
 | Technique | Criterion | Result |
 |---|---|---|
-| Unit tests | All pass | 48 of 48 pass (Windows, GCC 6.3.0) |
+| Unit tests | All pass | 50 of 50 pass (Windows, GCC 6.3.0) |
 | Statement coverage (line based) | All feasible lines | 97.07% of 205 |
 | Decision coverage (gcov branches) | All feasible outcomes | 93.42% of 152 |
 | Basic block coverage | All blocks of read_line and read_number | 9/9 and 7/7 |

@@ -29,7 +29,7 @@ Criterion: every output class appears in at least one passing test.
 |----|--------------|------------|
 | OC-S01 | STORAGE_OK | TC-L01, TC-W01 |
 | OC-S02 | STORAGE_OPEN_ERROR | TC-L04, TC-W06, TC-W15, TC-W16 |
-| OC-S03 | STORAGE_FORMAT_ERROR | TC-L05 to L21, TC-L23 to L28 |
+| OC-S03 | STORAGE_FORMAT_ERROR | TC-L05 to L21, TC-L23 to L29 |
 | OC-S04 | STORAGE_WRITE_ERROR | TC-W10 (Windows only) |
 
 ## Result
