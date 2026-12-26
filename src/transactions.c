@@ -71,7 +71,7 @@ TransactionStatus tactions_withdrawal(Bank *bank, Session *session, const char *
   Kurus newBalance = acc->balance - amountKurus - fee;
 
   Transaction tx;
-  memset(&tx, 0, sizeof(tx)); //! Neden böyle kontrol, neden pointer değil
+  memset(&tx, 0, sizeof(tx));
   tx.command = CMD_WITHDRAWAL;
   tx.account_id = acc->id;
   tx.amount = amountKurus;
@@ -83,7 +83,7 @@ TransactionStatus tactions_withdrawal(Bank *bank, Session *session, const char *
   if (session->role == ROLE_STANDARD)
     session->withdrawn += amountKurus;
 
-  return TACTIONS_OK; //* :)
+  return TACTIONS_OK;
 }
 
 TransactionStatus tactions_deposit(Bank *bank, Session *session, const char *ownerInput, const int accountID, Kurus amountKurus)
