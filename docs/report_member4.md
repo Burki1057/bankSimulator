@@ -20,8 +20,9 @@ tests, path coverage of session_login and session_logout, and 3 mutants.
 | Path coverage | session_login 5 paths, session_logout 2 paths |
 | Mutation testing | 3 of 3 killed |
 
-Environment: Linux, GCC 13. Mutants were applied one at a time with
-session unit tests. To be repeated on Windows with the team scripts.
+Unit and random tests pass on Windows (8 test programs, 0 failed).
+mutation.ps1 on Windows: 6 of 6 mutants killed, including M4-D,
+M4-S and M4-V. System tests were run on Linux (GCC 13) only.
 
 ## Open items
 - deposit, transfer and paybill commands are not implemented yet, so
