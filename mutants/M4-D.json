@@ -1,0 +1,2 @@
+{ "id": "M4-D", "author": "Member 4", "type": "decision",
+  "file": "src/session.c", "find": "!session || session->role != ROLE_NONE", "replace": "!session" }
