@@ -13,7 +13,12 @@ $objects = @($modules | ForEach-Object { "$($_.BaseName).o" })
 
 foreach ($test in Get-ChildItem "$root\tests\unit\test_*.c") {
     $exe = "$($test.BaseName).exe"
-    & gcc -std=c11 --coverage "-I$root\include" $objects $test.FullName -o $exe
+    $linked = $objects
+    if (Select-String -Path $test.FullName -Pattern '^\s*bool\s+history_add\s*\(' -Quiet) {
+        $linked = @($objects | Where-Object { $_ -ne "storage.o" })
+    }
+
+    & gcc -std=c11 --coverage "-I$root\include" $linked $test.FullName -o $exe
     if ($LASTEXITCODE -ne 0) { Write-Host "BUILD FAILED: $($test.BaseName)"; continue }
     & ".\$exe" | Out-Null
     Write-Host "$($test.BaseName): exit code $LASTEXITCODE"
