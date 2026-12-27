@@ -48,7 +48,7 @@ static void test_money(void) {
     long kurus;
     char buf[32];
 
-    // Gecerli
+
     kurus = -1;
     assert(parse_amount("0", &kurus) == 1 && kurus == 0);
     kurus = -1;
@@ -62,7 +62,7 @@ static void test_money(void) {
     kurus = -1;
     assert(parse_amount("99999.99", &kurus) == 1 && kurus == 9999999L);
 
-    // Gecersiz (kurus -1 olarak kalmali)
+    
     const char *invalid[] = {"", "abc", "-5.00", "+5.00", ".50", "100.", "100.123", "42949683"};
     for (int i = 0; i < 8; i++) {
         kurus = -1;
@@ -73,7 +73,7 @@ static void test_money(void) {
     assert(parse_amount(NULL, &kurus) == 0);
     assert(parse_amount("10", NULL) == 0);
 
-    // format_money
+   
     format_money(150005, buf);
     assert(strcmp(buf, "1500.05") == 0);
     format_money(0, buf);
@@ -87,7 +87,50 @@ int main(void) {
     test_owner();
     test_company();
     test_money();
-    
+  
+    assert(valid_account_id("00002"));
+    assert(valid_account_id("99998"));
+    assert(valid_account_id("99999"));
+    assert(!valid_account_id("100000"));
+
+   
+    assert(valid_owner("A"));
+    assert(valid_owner("Al"));
+    assert(valid_owner("abcdefghijklmnopqrs"));   // 19 karakter
+    assert(!valid_owner("Ali\"Veli"));
+    assert(!valid_owner("Ali\nVeli"));
+
+
+    assert(!valid_company("XX"));
+    assert(!valid_company(""));
+
+
+    long kurus = -1;
+
+    assert(parse_amount(NULL, &kurus) == 0);
+    assert(parse_amount("10", NULL) == 0);
+    assert(parse_amount("", &kurus) == 0);
+    assert(parse_amount("-1", &kurus) == 0);
+    assert(parse_amount("abc", &kurus) == 0);
+    assert(parse_amount("12.", &kurus) == 0);
+    assert(parse_amount("12.a", &kurus) == 0);
+    assert(parse_amount("12.345", &kurus) == 0);
+    assert(parse_amount("12.3x", &kurus) == 0);
+    assert(parse_amount("12a", &kurus) == 0);
+
+  
+    assert(parse_amount("12", &kurus) == 1 && kurus == 1200L);
+    assert(parse_amount("12.5", &kurus) == 1 && kurus == 1250L);
+    assert(parse_amount("12.50", &kurus) == 1 && kurus == 1250L);
+    assert(parse_amount("0.05", &kurus) == 1 && kurus == 5L);
+
+
+    assert(parse_amount("0", &kurus) == 1 && kurus == 0L);
+    assert(parse_amount("0.00", &kurus) == 1 && kurus == 0L);
+    assert(parse_amount("0.01", &kurus) == 1 && kurus == 1L);
+    assert(parse_amount("99999", &kurus) == 1 && kurus == 9999900L);
+    assert(parse_amount("99999.99", &kurus) == 1 && kurus == 9999999L);
+    assert(parse_amount("100000", &kurus) == 0);
   
     printf("Tum testler gecti\n");
     return 0;
