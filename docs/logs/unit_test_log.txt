@@ -1,4 +1,4 @@
-Commit:   c74e2b7
+Commit:   b8dbdff
 == test_accounts ==
 Tum accounts testleri gecti.
 == test_load ==
@@ -51,6 +51,8 @@ PASS TC-W14
 PASS TC-W15
 PASS TC-W16
 Failures: 0
+== test_session ==
+session tests: 0 failed
 == test_storage ==
 PASS TC-S01
 PASS TC-S02
@@ -58,14 +60,98 @@ PASS TC-S03
 PASS TC-S04
 Failures: 0
 == test_transactions ==
-Tum withdrawal unit testleri basariyla gecti!
+PASS TC-T01
+PASS TC-T02
+PASS TC-T03a
+PASS TC-T03b
+PASS TC-T03c
+PASS TC-T04a
+PASS TC-T04b
+PASS TC-T05a
+PASS TC-T05b
+PASS TC-T05c
+PASS TC-T06
+PASS TC-T07a
+PASS TC-T07b
+PASS TC-T07c
+PASS TC-T07d
+PASS TC-T07e
+PASS TC-T07f
+PASS TC-T07g
+PASS TC-T07h
+PASS TC-T08a
+PASS TC-T08b
+PASS TC-T09a
+PASS TC-T09b
+PASS TC-T10a
+PASS TC-T10b
+PASS TC-T11
+PASS TC-T12a
+PASS TC-T12b
+PASS TC-T12c
+PASS TC-T13a
+PASS TC-T13b
+PASS TC-T13c
+PASS TC-T14a
+PASS TC-T14b
+PASS TC-T15a
+PASS TC-T15b
+PASS TC-T16
+PASS TC-T17a
+PASS TC-T17b
+PASS TC-T17c
+PASS TC-T17d
+PASS TC-T17e
+PASS TC-T17f
+PASS TC-T18a
+PASS TC-T18b
+PASS TC-T18c
+PASS TC-T18d
+PASS TC-T18e
+PASS TC-T18f
+PASS TC-T18g
+PASS TC-T18h
+PASS TC-T18i
+PASS TC-T18j
+PASS TC-T18k
+PASS TC-T19a
+PASS TC-T19b
+PASS TC-T19c
+PASS TC-T19d
+PASS TC-T19e
+PASS TC-T19f
+PASS TC-T19g
+PASS TC-T19h
+PASS TC-T19i
+PASS TC-T19j
+PASS TC-T20a
+PASS TC-T20b
+PASS TC-T20c
+PASS TC-T20d
+PASS TC-T20e
+PASS TC-T20f
+PASS TC-T20g
+PASS TC-T20h
+PASS TC-T20i
+PASS TC-T20j
+PASS TC-T20k
+PASS TC-T20l
+PASS TC-T20m
+PASS TC-T20n
+Failures: 0
 == test_validate_money ==
 Tum testler gecti
 == test_random ==
 Random/robustness testleri basliyor (seed=42)...
 [OK] test_random_money: 200/200 senaryo gecti.
 [OK] test_random_accounts: 200/200 senaryo gecti (toplam 19 hesap acildi).
+[OK] test_random_round_trip: 100/100 senaryo gecti.
+[OK] test_random_broken_file: 100/100 senaryo gecti.
+[OK] test_random_session: 200/200 senaryo gecti.
 Tum random testler basariyla tamamlandi.
+== test_random_transactions ==
+PASS TC-R01
+PASS TC-R02
 == test_csv_output ==
 PASS TC-CSV01 load input
 PASS TC-CSV02 admin commands
@@ -74,4 +160,4 @@ PASS TC-CSV04 save session
 PASS TC-CSV05 accounts.csv content
 PASS TC-CSV06 transactions.csv content
 Failures: 0
-Test programs: 8, failed: 0
+Test programs: 10, failed: 0

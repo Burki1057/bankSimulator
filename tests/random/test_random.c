@@ -8,6 +8,7 @@
 #include "accounts.h"
 #include "money.h"
 #include "validate.h"
+#include "storage.h"
 #include "session.h"
 
 static Bank bank;
@@ -136,12 +137,103 @@ static void test_random_session(int iterations) {
     printf("[OK] test_random_session: %d/%d senaryo gecti.\n", passed, iterations);
 }
 
+#define RANDOM_FILE "random_accounts.csv"
+#define MAX_RANDOM  20
+
+static Bank loaded;
+
+static long rand_up_to(long max) {
+    long wide = (long)(rand() % 32768) * 32768L + rand() % 32768;
+    return wide % (max + 1);
+}
+
+static void rand_bank(int count) {
+    static const char *const parts[] = { "a", "e", "n", "r", "B", " ", "\xC5\x9F" };
+
+    memset(&bank, 0, sizeof(bank));
+    while (bank.account_count < (size_t)count) {
+        int id = (int)rand_up_to(ACCOUNT_ID_MAX - 1) + 1;
+        if (account_find(&bank, id) != NULL) continue;
+
+        Account *a = &bank.accounts[bank.account_count++];
+        a->id = id;
+        strcpy(a->owner, "A");
+        for (int n = rand() % 20; n > 0; n--) strcat(a->owner, parts[rand() % 7]);
+        a->status = (rand() % 2 == 0) ? ACCOUNT_ACTIVE : ACCOUNT_DISABLED;
+        a->balance = rand_up_to(BALANCE_MAX);
+        a->plan = (rand() % 2 == 0) ? PLAN_SP : PLAN_NP;
+        a->transaction_count = rand_up_to(1000);
+    }
+}
+
+static void test_random_round_trip(int iterations) {
+    for (int i = 0; i < iterations; i++) {
+        rand_bank(rand() % (MAX_RANDOM + 1));
+
+        assert(storage_save_accounts(&bank, RANDOM_FILE) == STORAGE_OK);
+        assert(storage_load_accounts(&loaded, RANDOM_FILE, NULL) == STORAGE_OK);
+        assert(loaded.account_count == bank.account_count);
+
+        for (size_t k = 0; k < loaded.account_count; k++) {
+            const Account *got = &loaded.accounts[k];
+            const Account *want = account_find(&bank, got->id);
+
+            assert(k == 0 || loaded.accounts[k - 1].id < got->id);
+            assert(want != NULL);
+            assert(strcmp(got->owner, want->owner) == 0);
+            assert(got->status == want->status);
+            assert(got->balance == want->balance);
+            assert(got->plan == want->plan);
+            assert(got->transaction_count == want->transaction_count);
+        }
+    }
+    printf("[OK] test_random_round_trip: %d/%d senaryo gecti.\n",
+           iterations, iterations);
+}
+
+static void test_random_broken_file(int iterations) {
+    static const char *const broken[] = {
+        "abcde,Can,A,1.00,SP,0",   
+        "09999,,A,1.00,SP,0",         
+        "09999,Can,X,1.00,SP,0",       
+        "09999,Can,A,1.5,SP,0",       
+        "09999,Can,A,100000.00,SP,0",
+        "09999,Can,A,1.00,XP,0",        
+        "09999,Can,A,1.00,SP,-1",      
+        "09999,Can,A,1.00,SP"          
+    };
+
+    for (int i = 0; i < iterations; i++) {
+        int good = rand() % 10;
+        int kind = rand() % 8;
+        size_t error_line = 0;
+        FILE *file = fopen(RANDOM_FILE, "wb");
+
+        assert(file != NULL);
+        fputs("account_id,owner,status,balance,plan,transaction_count\n", file);
+        for (int k = 1; k <= good; k++) {
+            fprintf(file, "%05d,Ali,A,1.00,SP,0\n", k);
+        }
+        fprintf(file, "%s\n", broken[kind]);
+        fclose(file);
+
+        assert(storage_load_accounts(&loaded, RANDOM_FILE, &error_line)
+               == STORAGE_FORMAT_ERROR);
+        assert(error_line == (size_t)good + 2);
+        assert(loaded.account_count == 0);
+    }
+    printf("[OK] test_random_broken_file: %d/%d senaryo gecti.\n",
+           iterations, iterations);
+}
+
 int main(void) {
     srand(42);
     printf("Random/robustness testleri basliyor (seed=42)...\n");
 
     test_random_money(200);
     test_random_accounts(200);
+    test_random_round_trip(100);
+    test_random_broken_file(100);
     test_random_session(200);
 
     printf("Tum random testler basariyla tamamlandi.\n");
