@@ -1,4 +1,6 @@
-Commit:   659575c
+Commit:   f510e60
+== test_accounts ==
+Tum accounts testleri gecti.
 == test_load ==
 PASS TC-L01
 PASS TC-L02
@@ -59,4 +61,9 @@ Failures: 0
 Tum withdrawal unit testleri basariyla gecti!
 == test_validate_money ==
 Tum testler gecti
-Test programs: 5, failed: 0
+== test_random ==
+Random/robustness testleri basliyor (seed=42)...
+[OK] test_random_money: 200/200 senaryo gecti.
+[OK] test_random_accounts: 200/200 senaryo gecti (toplam 19 hesap acildi).
+Tum random testler basariyla tamamlandi.
+Test programs: 7, failed: 0
