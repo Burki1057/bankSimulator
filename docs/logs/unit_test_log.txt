@@ -1,4 +1,4 @@
-Commit:   f510e60
+Commit:   c74e2b7
 == test_accounts ==
 Tum accounts testleri gecti.
 == test_load ==
@@ -66,4 +66,12 @@ Random/robustness testleri basliyor (seed=42)...
 [OK] test_random_money: 200/200 senaryo gecti.
 [OK] test_random_accounts: 200/200 senaryo gecti (toplam 19 hesap acildi).
 Tum random testler basariyla tamamlandi.
-Test programs: 7, failed: 0
+== test_csv_output ==
+PASS TC-CSV01 load input
+PASS TC-CSV02 admin commands
+PASS TC-CSV03 repeated changeplan rejected
+PASS TC-CSV04 save session
+PASS TC-CSV05 accounts.csv content
+PASS TC-CSV06 transactions.csv content
+Failures: 0
+Test programs: 8, failed: 0
