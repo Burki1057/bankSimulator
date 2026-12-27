@@ -13,7 +13,7 @@ function Log($text) {
 function New-Copy($name) {
     $dir = Join-Path $work $name
     New-Item -ItemType Directory -Path $dir | Out-Null
-    foreach ($item in "src", "include", "tests", "run_tests.ps1") {
+    foreach ($item in "src", "include", "tests", "run_tests.ps1", "run_console_tests.ps1") {
         Copy-Item (Join-Path $root $item) $dir -Recurse
     }
     return $dir
