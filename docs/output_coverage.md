@@ -1,5 +1,10 @@
 # Output Coverage
 
+Selection: the outputs of file handling were divided into classes. Small
+finite sets (status, plan, command, company, storage result) are covered
+completely. For balances and account numbers the limits are tested.
+Criterion: every output class appears in at least one passing test.
+
 ## accounts.csv
 | ID | Output class | Test cases |
 |----|--------------|------------|
@@ -23,10 +28,9 @@
 | ID | Output class | Test cases |
 |----|--------------|------------|
 | OC-S01 | STORAGE_OK | TC-L01, TC-W01 |
-| OC-S02 | STORAGE_OPEN_ERROR | TC-L04, TC-W06 |
-| OC-S03 | STORAGE_FORMAT_ERROR | TC-L05 to TC-L21 |
-| OC-S04 | STORAGE_WRITE_ERROR | TC-W10 |
+| OC-S02 | STORAGE_OPEN_ERROR | TC-L04, TC-W06, TC-W15, TC-W16 |
+| OC-S03 | STORAGE_FORMAT_ERROR | TC-L05 to L21, TC-L23 to L29 |
+| OC-S04 | STORAGE_WRITE_ERROR | TC-W10 (Windows only) |
 
-## Console messages
-Pending: requires main.c. Success messages and each error class
-will be listed here and linked to system tests.
+## Result
+Covered: 15 of 15 file and storage output classes.

@@ -1,7 +1,7 @@
 # Statement and Decision Coverage: src/storage.c
 
 Command: `powershell -ExecutionPolicy Bypass -File .\coverage.ps1`
-Tool: gcov 6.3.0 (MinGW). Tests: TC-S01 to S04, TC-L01 to L28, TC-W01 to W16.
+Tool: gcov 6.3.0 (MinGW). Tests: TC-S01 to S04, TC-L01 to L30, TC-W01 to W16.
 
 All functions of storage.c are included.
 

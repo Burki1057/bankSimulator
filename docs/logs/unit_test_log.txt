@@ -1,0 +1,69 @@
+Commit:   f510e60
+== test_accounts ==
+Tum accounts testleri gecti.
+== test_load ==
+PASS TC-L01
+PASS TC-L02
+PASS TC-L03
+PASS TC-L04
+PASS TC-L05
+PASS TC-L06
+PASS TC-L07
+PASS TC-L08
+PASS TC-L09
+PASS TC-L10
+PASS TC-L11
+PASS TC-L12
+PASS TC-L13
+PASS TC-L14
+PASS TC-L15
+PASS TC-L16
+PASS TC-L17
+PASS TC-L18
+PASS TC-L19
+PASS TC-L20
+PASS TC-L21
+PASS TC-L22
+PASS TC-L23
+PASS TC-L24
+PASS TC-L25
+PASS TC-L26
+PASS TC-L27
+PASS TC-L28
+PASS TC-L29
+PASS TC-L30
+Failures: 0
+== test_save ==
+PASS TC-W01
+PASS TC-W02
+PASS TC-W03
+PASS TC-W04
+PASS TC-W05
+PASS TC-W06
+PASS TC-W07
+PASS TC-W08
+PASS TC-W09
+PASS TC-W10
+PASS TC-W11
+PASS TC-W12
+PASS TC-W13
+PASS TC-W14
+PASS TC-W15
+PASS TC-W16
+Failures: 0
+== test_storage ==
+PASS TC-S01
+PASS TC-S02
+PASS TC-S03
+PASS TC-S04
+Failures: 0
+== test_transactions ==
+Tum withdrawal unit testleri basariyla gecti!
+== test_validate_money ==
+Tum testler gecti
+== test_random ==
+Random/robustness testleri basliyor (seed=42)...
+[OK] test_random_money: 200/200 senaryo gecti.
+[OK] test_random_accounts: 200/200 senaryo gecti (toplam 19 hesap acildi).
+Tum random testler basariyla tamamlandi.
+Test programs: 7, failed: 0
