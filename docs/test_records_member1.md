@@ -621,7 +621,7 @@ Check of the comparison itself: with one value in expected_accounts.csv
 changed on purpose, TC-CSV05 failed at line 2. After restoring the file
 it passed.
 
-## TC-R01: Random save and load round trip
+## TC-SR01: Random save and load round trip
 
 | Field | Value |
 |---|---|
@@ -633,7 +633,7 @@ it passed.
 | Actual | 100 of 100 as expected |
 | Verdict | Pass |
 
-## TC-R02: Random broken record
+## TC-SR02: Random broken record
 
 | Field | Value |
 |---|---|
