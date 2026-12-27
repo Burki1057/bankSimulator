@@ -1,5 +1,5 @@
 Baseline: all tests pass
-M2-D (decision) KILLED
-M2-S (statement) KILLED
-M2-V (value) KILLED
+M2-D (decision) KILLED: Assertion failed: (account_create(&bank, &admin_session, 2, "Veli", BALANCE_MAX) == ACC_OK), function test_create, file test_accounts.c, line 112.
+M2-S (statement) KILLED: Assertion failed: (account_find(&bank, 1)->transaction_count == 1), function test_disable, file test_accounts.c, line 170.
+M2-V (value) KILLED: Assertion failed: (valid_owner("abcdefghijklmnopqrstu") == 0), function test_owner, file test_validate_money.c, line 28.
 Valid: 3, killed: 3
