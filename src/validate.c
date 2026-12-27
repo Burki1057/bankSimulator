@@ -19,7 +19,7 @@ int valid_owner(const char *s) {
         if (((unsigned char)s[i] & 0xC0) != 0x80) len++;
         if (s[i] != ' ' && s[i] != '\t') nonspace = 1;
     }
-    return nonspace && len <= 20;
+    return nonspace && len <= 25;
 }
 
 int valid_company(const char *s) {

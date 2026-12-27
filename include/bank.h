@@ -18,7 +18,7 @@
 
 /* Owner names: the limit counts UTF-8 characters, not bytes (GR-01).
    The buffer holds 4 bytes per character plus the terminator. */
-#define OWNER_MAX_CHARS 20
+#define OWNER_MAX_CHARS 25
 #define OWNER_SIZE      (OWNER_MAX_CHARS * 4 + 1)
 
 typedef long Kurus;
