@@ -620,3 +620,27 @@
 Check of the comparison itself: with one value in expected_accounts.csv
 changed on purpose, TC-CSV05 failed at line 2. After restoring the file
 it passed.
+
+## TC-R01: Random save and load round trip
+
+| Field | Value |
+|---|---|
+| Requirement / component | FS-01 |
+| Level / technique | Unit / Random testing |
+| Preconditions | Seed 42, clean build folder |
+| Inputs | 100 random banks with 0 to 20 accounts |
+| Expected | Loaded accounts equal the saved ones, in ascending order |
+| Actual | 100 of 100 as expected |
+| Verdict | Pass |
+
+## TC-R02: Random broken record
+
+| Field | Value |
+|---|---|
+| Requirement / component | FS-01 |
+| Level / technique | Unit / Robustness testing |
+| Preconditions | Seed 42, clean build folder |
+| Inputs | 100 files with 0 to 9 valid records and one of 8 broken records |
+| Expected | FORMAT_ERROR at the broken line, no account loaded |
+| Actual | 100 of 100 as expected |
+| Verdict | Pass |
