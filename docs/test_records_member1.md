@@ -580,3 +580,27 @@
 | Expected | OPEN_ERROR |
 | Actual | As expected |
 | Verdict | Pass |
+
+## TC-L29: Data after a zero byte
+
+| Field | Value |
+|---|---|
+| Requirement / component | FS-01 |
+| Level / technique | Unit / White box (branch) |
+| Preconditions | Temporary CSV file, zeroed bank |
+| Inputs | A valid record followed by a zero byte and extra characters |
+| Expected | FORMAT_ERROR at line 2 |
+| Actual | As expected |
+| Verdict | Pass |
+
+## TC-L30: error_line is reset on success
+
+| Field | Value |
+|---|---|
+| Requirement / component | FS-01 |
+| Level / technique | Unit / Black box |
+| Preconditions | error_line holds 99 |
+| Inputs | Header-only file |
+| Expected | OK; error_line 0 |
+| Actual | As expected |
+| Verdict | Pass |

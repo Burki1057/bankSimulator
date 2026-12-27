@@ -2,9 +2,9 @@
 
 | Rule | Description | Test cases | Status |
 |------|-------------|------------|--------|
-| FS-01.1 | A valid accounts.csv is loaded | TC-L01, L02, L03, L22 | Pass |
+| FS-01.1 | A valid accounts.csv is loaded | TC-L01, L02, L03, L22, L30 | Pass |
 | FS-01.2 | A missing file is reported | TC-L04 | Pass |
-| FS-01.3 | A file with an unreadable record is rejected | TC-L05 to L21, L23 to L28 | Pass |
+| FS-01.3 | A file with an unreadable record is rejected | TC-L05 to L21, L23 to L29 | Pass |
 | FS-01.4 | Accounts are saved in ascending number order | TC-W01, W02, W13 | Pass |
 | FS-01.5 | Status is written as A or D | TC-W01 | Pass |
 | FS-01.6 | Only remaining accounts are written | TC-W01, W09 | Pass |

@@ -13,10 +13,9 @@ function Log($text) {
 $sources = @(Get-ChildItem "$root\src\*.c" |
              Where-Object { $_.Name -ne "main.c" } |
              ForEach-Object { $_.FullName })
-$tests = @(Get-ChildItem "$root\tests\unit\test_*.c")
+$tests = @(Get-ChildItem "$root\tests\unit\test_*.c", "$root\tests\random\test_*.c")
 $failed = 0
 
-Log "Test run: $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')"
 Log "Commit:   $(git -C $root rev-parse --short HEAD)"
 
 foreach ($test in $tests) {
@@ -26,7 +25,13 @@ foreach ($test in $tests) {
     $exe  = Join-Path $dir "$name.exe"
 
     Log "== $name =="
-    $output = & gcc -std=c11 -Wall -Wextra -Wpedantic -Werror "-I$root\include" $sources $test.FullName -o $exe 2>&1
+    $linked = $sources
+    # A test with its own history_add replaces the one in storage.c
+    if (Select-String -Path $test.FullName -Pattern '^\s*bool\s+history_add\s*\(' -Quiet) {
+        $linked = @($sources | Where-Object { $_ -notlike "*storage.c" })
+    }
+
+    $output = & gcc -std=c11 -Wall -Wextra -Wpedantic -Werror "-I$root\include" $linked $test.FullName -o $exe 2>&1
     if ($LASTEXITCODE -ne 0) {
         $output | ForEach-Object { Log "$_" }
         Log "BUILD FAILED: $name"
