@@ -1,0 +1,14 @@
+Bank Simulator
+Commands: login, logout, withdrawal, deposit,
+transfer, paybill, create, delete, disable, changeplan
+Session type (admin/standard):
+Name:
+Login successful
+Not authorized
+Account number:
+Amount:
+Transaction successful
+Account number:
+Amount:
+Transaction rejected
+Logged out

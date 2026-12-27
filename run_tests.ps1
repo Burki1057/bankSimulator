@@ -48,6 +48,10 @@ foreach ($test in $tests) {
     if ($code -ne 0) { $failed++ }
 }
 
+$output = & powershell -ExecutionPolicy Bypass -File "$root\run_console_tests.ps1" 2>&1
+if ($LASTEXITCODE -ne 0) { $failed++ }
+$output | ForEach-Object { Log "$_" }
+
 Log "Test programs: $($tests.Count), failed: $failed"
 if ($tests.Count -eq 0 -or $failed -gt 0) { exit 1 }
 exit 0

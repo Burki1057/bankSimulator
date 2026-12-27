@@ -1,0 +1,36 @@
+Bank Simulator
+Commands: login, logout, withdrawal, deposit,
+transfer, paybill, create, delete, disable, changeplan
+Session type (admin/standard):
+Login successful
+Name:
+Account number:
+Amount:
+Transaction successful
+Name:
+Account number:
+Target account number:
+Amount:
+Transaction successful
+Name:
+Account number:
+Company (EC/CQ/FI):
+Amount:
+Transaction successful
+Name:
+Account number:
+Company (EC/CQ/FI):
+Amount:
+Transaction successful
+Name:
+Account number:
+Company (EC/CQ/FI):
+Amount:
+Transaction successful
+Name:
+Account number:
+Transaction successful
+Name:
+Account number:
+Transaction successful
+Logged out

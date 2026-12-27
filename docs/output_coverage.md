@@ -43,3 +43,17 @@ Covered: 15 of 15 file and storage output classes.
 | transactions.csv | changeplan, disable and create rows; rejected command absent | TC-CSV06 |
 
 Not covered by this check: monetary commands, delete and console output.
+
+## Console output (tests/console)
+
+| Output | Test case |
+|---|---|
+| Login successful, Already logged in, Invalid session type | admin_session |
+| Not logged in, Unknown command, Transaction rejected | admin_session |
+| Invalid account number, target account number, company, amount | admin_session |
+| Not authorized, Logged out, Transaction successful | standard_session |
+| Login rejected, Session cancelled | cancelled_session |
+| Cannot load accounts file | missing_file |
+| All input prompts, input ending at each prompt | eof_* and admin_money |
+
+Not covered: "Save failed" (needs a file system fault).
