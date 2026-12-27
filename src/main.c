@@ -8,49 +8,64 @@
 #include "transactions.h"
 #include "validate.h"
 
-#define ACCOUNTS_FILE     "data/accounts.csv"
+#define ACCOUNTS_FILE "data/accounts.csv"
 #define TRANSACTIONS_FILE "transactions.csv"
-#define LINE_LEN          256
+#define LINE_LEN 256
 
-static Bank bank; /* buyuk oldugu icin static */
+static Bank bank;
 
-/* Soruyu yazar ve bir satir okur. Girdi bittiyse false. */
 static bool ask(const char *prompt, char *buf)
 {
     if (prompt)
         puts(prompt);
+
     if (!fgets(buf, LINE_LEN, stdin))
         return false;
+
     buf[strcspn(buf, "\r\n")] = '\0';
     return true;
 }
 
 static bool do_login(Session *session)
 {
-    char type[LINE_LEN], name[LINE_LEN] = "";
+    char type[LINE_LEN];
+    char name[LINE_LEN] = "";
     Role role = ROLE_NONE;
 
     if (session->role != ROLE_NONE) {
         puts("Already logged in");
         return true;
     }
+
     if (!ask("Session type:", type))
         return false;
+
     if (strcmp(type, "admin") == 0) {
         role = ROLE_ADMIN;
-    } else if (strcmp(type, "standard") == 0) {
+    }
+    else if (strcmp(type, "standard") == 0) {
         role = ROLE_STANDARD;
+
         if (!ask("Name:", name))
             return false;
     }
+    else {
+        puts("Invalid session type");
+        return true;
+    }
 
     bank_free(&bank);
-    if (storage_load_accounts(&bank, ACCOUNTS_FILE, NULL) != STORAGE_OK) {
+
+    if (storage_load_accounts(&bank, ACCOUNTS_FILE, NULL)
+        != STORAGE_OK) {
         puts("Cannot load accounts file");
         return true;
     }
-    puts(session_login(session, role, name) ? "Login successful"
-                                            : "Login rejected");
+
+    puts(session_login(session, role, name)
+         ? "Login successful"
+         : "Login rejected");
+
     return true;
 }
 
@@ -60,20 +75,25 @@ static void do_logout(Session *session)
         puts("Not logged in");
         return;
     }
+
     if (storage_save_session(&bank, ACCOUNTS_FILE,
                              TRANSACTIONS_FILE) != STORAGE_OK) {
         puts("Save failed");
-        return; /* oturum acik kalir, tekrar denenebilir */
+        return;
     }
+
     session_logout(session);
     puts("Logged out");
 }
 
-/* withdrawal, create, delete, disable, changeplan */
 static bool do_command(Session *session, const char *cmd)
 {
-    char name[LINE_LEN] = "", number[LINE_LEN], money[LINE_LEN];
+    char name[LINE_LEN] = "";
+    char number[LINE_LEN];
+    char money[LINE_LEN];
+
     long amount = 0;
+
     bool withdrawal = strcmp(cmd, "withdrawal") == 0;
     bool create = strcmp(cmd, "create") == 0;
 
@@ -81,21 +101,29 @@ static bool do_command(Session *session, const char *cmd)
         puts("Not logged in");
         return true;
     }
+
     if (!withdrawal && !session_is_admin(session)) {
         puts("Not authorized");
         return true;
     }
-    if (session_is_admin(session) && !ask("Name:", name))
-        return false;
+
+    if (session_is_admin(session)) {
+        if (!ask("Name:", name))
+            return false;
+    }
+
     if (!ask("Account number:", number))
         return false;
+
     if (!valid_account_id(number)) {
         puts("Invalid account number");
         return true;
     }
+
     if (withdrawal || create) {
         if (!ask(create ? "Initial balance:" : "Amount:", money))
             return false;
+
         if (!parse_amount(money, &amount)) {
             puts("Invalid amount");
             return true;
@@ -103,49 +131,84 @@ static bool do_command(Session *session, const char *cmd)
     }
 
     int id = atoi(number);
-    bool ok;
-    if (withdrawal)
-        ok = tactions_withdrawal(&bank, session, name, id, amount) == TACTIONS_OK;
-    else if (create)
-        ok = account_create(&bank, session, id, name, amount) == ACC_OK;
-    else if (strcmp(cmd, "delete") == 0)
-        ok = account_delete(&bank, session, id, name) == ACC_OK;
-    else if (strcmp(cmd, "disable") == 0)
-        ok = account_disable(&bank, session, id, name) == ACC_OK;
-    else
-        ok = account_changeplan(&bank, session, id, name) == ACC_OK;
+    bool ok = false;
 
-    puts(ok ? "Transaction successful" : "Transaction rejected");
+    if (withdrawal) {
+        ok = tactions_withdrawal(
+            &bank, session, name, id, amount
+        ) == TACTIONS_OK;
+    }
+    else if (create) {
+        ok = account_create(
+            &bank, session, id, name, amount
+        ) == ACC_OK;
+    }
+    else if (strcmp(cmd, "delete") == 0) {
+        ok = account_delete(
+            &bank, session, id, name
+        ) == ACC_OK;
+    }
+    else if (strcmp(cmd, "disable") == 0) {
+        ok = account_disable(
+            &bank, session, id, name
+        ) == ACC_OK;
+    }
+    else if (strcmp(cmd, "changeplan") == 0) {
+        ok = account_changeplan(
+            &bank, session, id, name
+        ) == ACC_OK;
+    }
+
+    puts(ok ? "Transaction successful"
+            : "Transaction rejected");
+
     return true;
 }
 
 int main(void)
 {
     static const char *commands[] = {
-        "withdrawal", "create", "delete", "disable", "changeplan"
+        "withdrawal",
+        "create",
+        "delete",
+        "disable",
+        "changeplan"
     };
+
     Session session = {0};
     char cmd[LINE_LEN];
     bool more = true;
 
     while (more && ask(NULL, cmd)) {
         bool known = false;
-        for (size_t i = 0; i < sizeof commands / sizeof commands[0]; i++)
-            known = known || strcmp(cmd, commands[i]) == 0;
 
-        if (strcmp(cmd, "login") == 0)
+        for (size_t i = 0;
+             i < sizeof commands / sizeof commands[0];
+             i++) {
+            if (strcmp(cmd, commands[i]) == 0) {
+                known = true;
+                break;
+            }
+        }
+
+        if (strcmp(cmd, "login") == 0) {
             more = do_login(&session);
-        else if (strcmp(cmd, "logout") == 0)
+        }
+        else if (strcmp(cmd, "logout") == 0) {
             do_logout(&session);
-        else if (known)
+        }
+        else if (known) {
             more = do_command(&session, cmd);
-        else
+        }
+        else {
             puts("Unknown command");
+        }
     }
 
-    /* logout gelmeden girdi bitti: kaydetmeden iptal et */
     if (session_logout(&session))
         puts("Session cancelled");
+
     bank_free(&bank);
+
     return 0;
 }
