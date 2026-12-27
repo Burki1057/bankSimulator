@@ -54,6 +54,7 @@ static void seed_account(int id, const char *owner, AccountStatus status,
 
 static void test_find_and_usable(void) {
     reset_env();
+    assert(account_find(&bank, 1) == NULL);
     seed_account(1, "Ahmet", ACCOUNT_ACTIVE, 10000L, PLAN_SP, 0);
     seed_account(2, "Ayse", ACCOUNT_DISABLED, 5000L, PLAN_NP, 1);
     seed_account(3, "Mehmet", ACCOUNT_DELETED, 0L, PLAN_SP, 2);

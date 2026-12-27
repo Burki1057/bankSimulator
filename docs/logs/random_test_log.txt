@@ -1,0 +1,4 @@
+Random/robustness testleri basliyor (seed=42)...
+[OK] test_random_money: 200/200 senaryo gecti.
+[OK] test_random_accounts: 200/200 senaryo gecti (toplam 90 hesap acildi).
+Tum random testler basariyla tamamlandi.
