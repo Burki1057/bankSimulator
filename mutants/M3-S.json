@@ -1,0 +1,8 @@
+{
+  "id": "M3-S",
+  "author": "Member 3",
+  "type": "statement",
+  "file": "src/transactions.c",
+  "find": "target->transaction_count += 1;",
+  "replace": ";"
+}
