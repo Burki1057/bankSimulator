@@ -8,7 +8,7 @@ $tests = @(
     "$root\tests\unit\test_transactions.c",
     "$root\tests\integration\test_integration.c",
     "$root\tests\acceptance\test_acceptance.c",
-    "$root\tests\random\test_random_transactions.c"
+    "$root\tests\random\test_random.c"
 )
 $failed = 0
 

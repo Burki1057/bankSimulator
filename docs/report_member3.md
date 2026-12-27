@@ -16,15 +16,15 @@ Gray-Box test selection rationale:
 
 ## Acceptance and Random Testing
 - `tests/acceptance/test_acceptance.c` (`TC-A01` to `TC-A04`): verifies Section 4.3 Ahmet-Mehmet-Ayse end-to-end CSV output, standard session limits (`500.00` / `1000.00` / `2000.00` per company), admin limit exemption with mandatory fees, and EOF abort / all-rejected sessions.
-- `tests/random/test_random_transactions.c` (`TC-R01`, `TC-R02`): runs 300 deterministic fixed-seed (`20261225u`) shotgun operations, verifying full `Bank` and `Session` snapshot invariance on every rejected call (`GR-06`) and balance/history invariants on every accepted call.
+- `tests/random/test_random.c` (`test_random_transactions`): runs 300 deterministic fixed-seed (`srand(42)`) shotgun operations inside the shared random suite, verifying full `Bank` and `Session` snapshot invariance on every rejected call (`GR-06`) and balance/history invariants on every accepted call.
 
 ## White-Box Coverage and Data Flow
-| Measure (`src/transactions.c`) | Before new tests | After new tests |
+| Measure (`src/transactions.c`) | Before new tests (178 lines) | After new tests & `account_find` (171 lines) |
 |---|---|---|
-| Lines executed (of 178) | 79.78% (142) | 97.19% (173) |
-| Branch outcomes taken (of 178) | 63.48% (113) | 97.19% (173) |
+| Lines executed | 79.78% (142 of 178) | 97.66% (167 of 171) |
+| Branch outcomes taken | 63.48% (113 of 178) | 97.67% (168 of 172) |
 
-Data flow analysis on `tactions_withdrawal` (`docs/data_flow_member3.md`) covers 3 variables (`expectedOwner` with multiple `Def`s at lines 63, 66, 70; `amountKurus`; `fee`) and satisfies all 5 criteria (`All-Defs`, `All-C-Uses/Some-P-Uses`, `All-P-Uses/Some-C-Uses`, `All-Uses`, `All-DU-Paths`) at 100% of feasible paths.
+Data flow analysis on `tactions_withdrawal` (`docs/data_flow_member3.md`) covers 3 variables (`expectedOwner` with multiple `Def`s at lines 47, 50, 54; `amountKurus`; `fee`) and satisfies all 5 criteria (`All-Defs`, `All-C-Uses/Some-P-Uses`, `All-P-Uses/Some-C-Uses`, `All-Uses`, `All-DU-Paths`) at 100% of feasible paths.
 
 ## Mutation Testing
 Member 3 created 3 single-change mutants: `M3-V` (`FEE_NP` -> `FEE_SP`), `M3-D` (`>` -> `>=` on `PAYBILL_LIMIT`), and `M3-S` (`target->transaction_count += 1;` -> `;`). In Phase A, `M3-D` survived; adding `TC-T15b` (exact `2000.00 TL` payBill boundary) killed it in Phase B.
@@ -39,4 +39,4 @@ Member 3 created 3 single-change mutants: `M3-V` (`FEE_NP` -> `FEE_SP`), `M3-D` 
 
 ## Defects Found and Limitations
 - Defects `F-M3-01` to `F-M3-04` are recorded in `docs/failure_testing_member3.md`.
-- Integration note: `src/transactions.c` uses a temporary `findAccountByID` helper; once Member 2's `feat/accounts` branch merges into `main`, it should be replaced with `account_find`.
+- `src/transactions.c` is integrated with Member 2's `account_find` (`src/accounts.c`); only the 4 `history_add` allocation-failure branches remain unexecuted without memory fault injection.

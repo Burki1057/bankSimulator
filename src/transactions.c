@@ -1,22 +1,6 @@
 #include "transactions.h"
+#include "accounts.h"
 #include <string.h>
-
-/*
- * Gecici hesap arama yardimcisi (Uye 2'nin account_find fonksiyonu main'e
- * merge edildiginde onunla degistirilecektir).
- */
-static Account *findAccountByID(Bank *bank, int accountID)
-{
-  if (bank == NULL)
-    return NULL;
-
-  for (size_t i = 0; i < bank->account_count; i++)
-  {
-    if (bank->accounts[i].id == accountID)
-      return &bank->accounts[i];
-  }
-  return NULL;
-}
 
 /*
  * tactions_calculateFee (GR-05)
@@ -49,7 +33,7 @@ TransactionStatus tactions_withdrawal(Bank *bank, Session *session, const char *
     return TACTIONS_ERR_INVALID_AMOUNT;
 
   /* 3. Hesap arama ve silinmis/bos hesap kontrolu (GR-03, FR-07) */
-  Account *acc = findAccountByID(bank, accountID);
+  Account *acc = account_find(bank, accountID);
   if (!acc || acc->status == ACCOUNT_DELETED || acc->status == ACCOUNT_NONE)
     return TACTIONS_ERR_ACCOUNT_NOT_FOUND;
 
@@ -125,7 +109,7 @@ TransactionStatus tactions_deposit(Bank *bank, Session *session, const char *own
     return TACTIONS_ERR_INVALID_AMOUNT;
 
   /* 3. Hesap arama ve silinmis/bos hesap kontrolu (GR-03, FR-07) */
-  Account *acc = findAccountByID(bank, accountID);
+  Account *acc = account_find(bank, accountID);
   if (!acc || acc->status == ACCOUNT_DELETED || acc->status == ACCOUNT_NONE)
     return TACTIONS_ERR_ACCOUNT_NOT_FOUND;
 
@@ -199,7 +183,7 @@ TransactionStatus tactions_payBill(Bank *bank, Session *session, const char *own
     return TACTIONS_ERR_INVALID_AMOUNT;
 
   /* 4. Hesap arama ve silinmis/bos hesap kontrolu (GR-03, FR-07) */
-  Account *acc = findAccountByID(bank, accountID);
+  Account *acc = account_find(bank, accountID);
   if (!acc || acc->status == ACCOUNT_DELETED || acc->status == ACCOUNT_NONE)
     return TACTIONS_ERR_ACCOUNT_NOT_FOUND;
 
@@ -276,7 +260,7 @@ TransactionStatus tactions_transfer(Bank *bank, Session *session, const char *ow
     return TACTIONS_ERR_INVALID_AMOUNT;
 
   /* 3. Kaynak hesap arama ve durum kontrolleri (GR-03, FR-06) */
-  Account *source = findAccountByID(bank, sourceID);
+  Account *source = account_find(bank, sourceID);
   if (!source || source->status == ACCOUNT_DELETED || source->status == ACCOUNT_NONE)
     return TACTIONS_ERR_ACCOUNT_NOT_FOUND;
 
@@ -309,7 +293,7 @@ TransactionStatus tactions_transfer(Bank *bank, Session *session, const char *ow
     return TACTIONS_ERR_SAME_ACCOUNT;
 
   /* 6. Hedef hesap arama ve durum kontrolleri (FR-03, FR-06, GR-03) */
-  Account *target = findAccountByID(bank, targetID);
+  Account *target = account_find(bank, targetID);
   if (!target || target->status == ACCOUNT_DELETED || target->status == ACCOUNT_NONE)
     return TACTIONS_ERR_TARGET_NOT_FOUND;
 
