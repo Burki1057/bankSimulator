@@ -184,7 +184,7 @@ static Kurus tx_pick_amount(void) {
     return (Kurus)((r % 60000) + 1);
 }
 
-/* N adet rastgele para islemi calistirip GR-06, GR-03 ve FS-03 degismezlerini denetler. */
+/* N adet rastgele para islemi calistirip GR-06, GR-03, GR-04 ve FS-03 degismezlerini denetler. */
 static void test_random_transactions(int iterations) {
     static const char *owners[] = { "Ali", "Veli", "Other", "" };
     int passed = 0;
@@ -235,6 +235,13 @@ static void test_random_transactions(int iterations) {
             for (size_t k = 0; k < bank.account_count; k++) {
                 assert(bank.accounts[k].balance >= BALANCE_MIN &&
                        bank.accounts[k].balance <= BALANCE_MAX);
+            }
+            if (tx_session.role == ROLE_STANDARD) {
+                assert(tx_session.withdrawn <= WITHDRAWAL_LIMIT);
+                assert(tx_session.transferred <= TRANSFER_LIMIT);
+                for (int c = COMPANY_EC; c < COMPANY_COUNT; c++) {
+                    assert(tx_session.paid[c] <= PAYBILL_LIMIT);
+                }
             }
         }
         passed++;

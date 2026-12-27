@@ -16,7 +16,7 @@ Gray-Box test selection rationale:
 
 ## Acceptance and Random Testing
 - `tests/acceptance/test_acceptance.c` (`TC-A01` to `TC-A04`): verifies Section 4.3 Ahmet-Mehmet-Ayse end-to-end CSV output, standard session limits (`500.00` / `1000.00` / `2000.00` per company), admin limit exemption with mandatory fees, and EOF abort / all-rejected sessions.
-- `tests/random/test_random.c` (`test_random_transactions`): runs 300 deterministic fixed-seed (`srand(42)`) shotgun operations inside the shared random suite, verifying full `Bank` and `Session` snapshot invariance on every rejected call (`GR-06`) and balance/history invariants on every accepted call.
+- `tests/random/test_random.c` (`test_random_transactions`): runs 300 deterministic fixed-seed (`srand(42)`) shotgun operations inside the shared random suite (log: `docs/logs/random_test_log.txt`), verifying full `Bank` and `Session` snapshot invariance on every rejected call (`GR-06`), balance/history invariants, and `ROLE_STANDARD` cumulative `GR-04` session limits on every accepted call.
 
 ## White-Box Coverage and Data Flow
 | Measure (`src/transactions.c`) | Before new tests (178 lines) | After new tests & `account_find` (171 lines) |

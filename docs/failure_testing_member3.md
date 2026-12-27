@@ -15,4 +15,4 @@
 | Missing / deleted / locked / disabled account or owner mismatch | Balances, counters, session, and history unchanged | TC-T05b, TC-T05c, TC-T07c to TC-T07f, TC-T12a, TC-T12b, TC-T17c, TC-T17d, TC-T18e to TC-T18j, TC-T19c to TC-T19g, TC-T20c to TC-T20j, TC-I05 |
 | Session limit exceeded (500 / 1000 / 2000 per company) | Balances, counters, session, and history unchanged | TC-T03b, TC-T14b, TC-T20k, TC-A02 |
 | Insufficient funds (including fee) or BALANCE_MAX overflow | Balances, counters, session, and history unchanged | TC-T04a, TC-T09a, TC-T10a, TC-T12c, TC-T17e, TC-T17f, TC-T19i, TC-T19j, TC-T20m, TC-T20n, TC-I02, TC-I03 |
-| Randomized 300-operation shotgun run (shared `tests/random/test_random.c`, `srand(42)`) | Full `Bank` + `Session` snapshot equality on every rejection | test_random_transactions |
+| Randomized 300-operation shotgun run (shared `tests/random/test_random.c`, `seed=42`; log: `docs/logs/random_test_log.txt`) | Full `Bank` + `Session` snapshot equality on every rejection | test_random_transactions |
