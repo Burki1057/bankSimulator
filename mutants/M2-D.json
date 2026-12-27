@@ -1,0 +1,8 @@
+{
+  "id": "M2-D",
+  "author": "Member 2",
+  "type": "decision",
+  "file": "src/accounts.c",
+  "find": "initial_balance > BALANCE_MAX",
+  "replace": "initial_balance >= BALANCE_MAX"
+}

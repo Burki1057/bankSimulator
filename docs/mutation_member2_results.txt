@@ -1,0 +1,5 @@
+Baseline: all tests pass
+M2-D (decision) KILLED
+M2-S (statement) KILLED
+M2-V (value) KILLED
+Valid: 3, killed: 3
