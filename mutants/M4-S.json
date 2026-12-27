@@ -1,0 +1,2 @@
+{ "id": "M4-S", "author": "Member 4", "type": "statement",
+  "file": "src/session.c", "find": "strcpy(session->owner, owner);", "replace": "(void)0;" }
