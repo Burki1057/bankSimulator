@@ -46,4 +46,106 @@ static bool do_login(Session *session)
 
     bank_free(&bank);
     if (storage_load_accounts(&bank, ACCOUNTS_FILE, NULL) != STORAGE_OK) {
-        p
+        puts("Cannot load accounts file");
+        return true;
+    }
+    puts(session_login(session, role, name) ? "Login successful"
+                                            : "Login rejected");
+    return true;
+}
+
+static void do_logout(Session *session)
+{
+    if (session->role == ROLE_NONE) {
+        puts("Not logged in");
+        return;
+    }
+    if (storage_save_session(&bank, ACCOUNTS_FILE,
+                             TRANSACTIONS_FILE) != STORAGE_OK) {
+        puts("Save failed");
+        return; /* oturum acik kalir, tekrar denenebilir */
+    }
+    session_logout(session);
+    puts("Logged out");
+}
+
+/* withdrawal, create, delete, disable, changeplan */
+static bool do_command(Session *session, const char *cmd)
+{
+    char name[LINE_LEN] = "", number[LINE_LEN], money[LINE_LEN];
+    long amount = 0;
+    bool withdrawal = strcmp(cmd, "withdrawal") == 0;
+    bool create = strcmp(cmd, "create") == 0;
+
+    if (session->role == ROLE_NONE) {
+        puts("Not logged in");
+        return true;
+    }
+    if (!withdrawal && !session_is_admin(session)) {
+        puts("Not authorized");
+        return true;
+    }
+    if (session_is_admin(session) && !ask("Name:", name))
+        return false;
+    if (!ask("Account number:", number))
+        return false;
+    if (!valid_account_id(number)) {
+        puts("Invalid account number");
+        return true;
+    }
+    if (withdrawal || create) {
+        if (!ask(create ? "Initial balance:" : "Amount:", money))
+            return false;
+        if (!parse_amount(money, &amount)) {
+            puts("Invalid amount");
+            return true;
+        }
+    }
+
+    int id = atoi(number);
+    bool ok;
+    if (withdrawal)
+        ok = tactions_withdrawal(&bank, session, name, id, amount) == TACTIONS_OK;
+    else if (create)
+        ok = account_create(&bank, session, id, name, amount) == ACC_OK;
+    else if (strcmp(cmd, "delete") == 0)
+        ok = account_delete(&bank, session, id, name) == ACC_OK;
+    else if (strcmp(cmd, "disable") == 0)
+        ok = account_disable(&bank, session, id, name) == ACC_OK;
+    else
+        ok = account_changeplan(&bank, session, id, name) == ACC_OK;
+
+    puts(ok ? "Transaction successful" : "Transaction rejected");
+    return true;
+}
+
+int main(void)
+{
+    static const char *commands[] = {
+        "withdrawal", "create", "delete", "disable", "changeplan"
+    };
+    Session session = {0};
+    char cmd[LINE_LEN];
+    bool more = true;
+
+    while (more && ask(NULL, cmd)) {
+        bool known = false;
+        for (size_t i = 0; i < sizeof commands / sizeof commands[0]; i++)
+            known = known || strcmp(cmd, commands[i]) == 0;
+
+        if (strcmp(cmd, "login") == 0)
+            more = do_login(&session);
+        else if (strcmp(cmd, "logout") == 0)
+            do_logout(&session);
+        else if (known)
+            more = do_command(&session, cmd);
+        else
+            puts("Unknown command");
+    }
+
+    /* logout gelmeden girdi bitti: kaydetmeden iptal et */
+    if (session_logout(&session))
+        puts("Session cancelled");
+    bank_free(&bank);
+    return 0;
+}
