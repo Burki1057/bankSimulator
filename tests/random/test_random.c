@@ -9,6 +9,7 @@
 #include "money.h"
 #include "validate.h"
 #include "storage.h"
+#include "session.h"
 
 static Bank bank;
 
@@ -102,6 +103,38 @@ static void test_random_accounts(int iterations) {
     bank_free(&bank);
     printf("[OK] test_random_accounts: %d/%d senaryo gecti (toplam %zu hesap acildi).\n",
            passed, iterations, opened);
+}
+
+static void test_random_session(int iterations) {
+    Session s = {0};
+    int passed = 0;
+    for (int i = 0; i < iterations; i++) {
+        char owner[OWNER_SIZE];
+        rand_str(owner, 25);
+        Role role = (Role)(rand() % 3);
+        Session before = s;
+
+        if (rand() % 3 == 0) {
+            bool ok = session_logout(&s);
+            assert(ok == (before.role != ROLE_NONE));
+            assert(s.role == ROLE_NONE && s.withdrawn == 0);
+        } else {
+            bool expected = before.role == ROLE_NONE &&
+                (role == ROLE_ADMIN ||
+                 (role == ROLE_STANDARD && valid_owner(owner)));
+            bool ok = session_login(&s, role, owner);
+            assert(ok == expected);
+            if (ok) {
+                assert(s.role == role);
+                assert(strcmp(s.owner, role == ROLE_ADMIN ? "" : owner) == 0);
+                s.withdrawn = 100;
+            } else {
+                assert(memcmp(&s, &before, sizeof s) == 0); /* GR-06 */
+            }
+        }
+        passed++;
+    }
+    printf("[OK] test_random_session: %d/%d senaryo gecti.\n", passed, iterations);
 }
 
 #define RANDOM_FILE "random_accounts.csv"
@@ -201,6 +234,7 @@ int main(void) {
     test_random_accounts(200);
     test_random_round_trip(100);
     test_random_broken_file(100);
+    test_random_session(200);
 
     printf("Tum random testler basariyla tamamlandi.\n");
     return 0;

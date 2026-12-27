@@ -1,0 +1,2 @@
+{ "id": "M4-V", "author": "Member 4", "type": "value",
+  "file": "src/session.c", "find": "return session && session->role == ROLE_ADMIN;", "replace": "return session && session->role == ROLE_STANDARD;" }

@@ -1,0 +1,8 @@
+{
+  "id": "M3-D",
+  "author": "Member 3",
+  "type": "decision",
+  "file": "src/transactions.c",
+  "find": "amountKurus > PAYBILL_LIMIT - session->paid[company]",
+  "replace": "amountKurus >= PAYBILL_LIMIT - session->paid[company]"
+}
