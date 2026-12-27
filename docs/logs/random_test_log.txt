@@ -1,5 +1,8 @@
 Random/robustness testleri basliyor (seed=42)...
 [OK] test_random_money: 200/200 senaryo gecti.
 [OK] test_random_accounts: 200/200 senaryo gecti (toplam 19 hesap acildi).
+[OK] test_random_round_trip: 100/100 senaryo gecti.
+[OK] test_random_broken_file: 100/100 senaryo gecti.
+[OK] test_random_session: 200/200 senaryo gecti.
 [OK] test_random_transactions: 300/300 senaryo gecti.
 Tum random testler basariyla tamamlandi.

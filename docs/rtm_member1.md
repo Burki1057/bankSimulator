@@ -16,3 +16,10 @@
 | FS-03.3 | Only the header is written when there are no changes | TC-W05, W07 | Pass |
 | FS-03.4 | Each command fills only its own fields | TC-W03, W04, W14 | Pass |
 | FS-03.5 | Login, logout and rejected requests are omitted | System tests | Pending |
+
+## Added by the CSV output check
+
+| Requirement | Test cases |
+|---|---|
+| FS-01, FS-02, FS-03 | TC-CSV05, TC-CSV06 |
+| GR-06 | TC-CSV03, TC-CSV06 |

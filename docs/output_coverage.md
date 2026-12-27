@@ -34,3 +34,12 @@ Criterion: every output class appears in at least one passing test.
 
 ## Result
 Covered: 15 of 15 file and storage output classes.
+
+## CSV output check (tests/output/test_csv_output.c)
+
+| Output | Situation covered | Test |
+|---|---|---|
+| accounts.csv | Changed plan, disabled account, new account, ascending order | TC-CSV05 |
+| transactions.csv | changeplan, disable and create rows; rejected command absent | TC-CSV06 |
+
+Not covered by this check: monetary commands, delete and console output.

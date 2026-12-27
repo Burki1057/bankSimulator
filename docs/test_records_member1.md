@@ -604,3 +604,43 @@
 | Expected | OK; error_line 0 |
 | Actual | As expected |
 | Verdict | Pass |
+
+## TC-CSV01 to TC-CSV06: CSV output of an admin session
+
+| Field | Value |
+|---|---|
+| Requirement / component | FR-06, FR-08, FR-09, FS-01, FS-02, FS-03, GR-06 |
+| Level / technique | Automated output comparison / Output coverage |
+| Preconditions | Clean build folder; tests/output/input_accounts.csv |
+| Inputs | changeplan 00001, disable 00002, create 00003, changeplan 00001 again |
+| Expected | Repeated changeplan rejected; saved files equal the expected CSV files |
+| Actual | As expected |
+| Verdict | Pass |
+
+Check of the comparison itself: with one value in expected_accounts.csv
+changed on purpose, TC-CSV05 failed at line 2. After restoring the file
+it passed.
+
+## TC-SR01: Random save and load round trip
+
+| Field | Value |
+|---|---|
+| Requirement / component | FS-01 |
+| Level / technique | Unit / Random testing |
+| Preconditions | Seed 42, clean build folder |
+| Inputs | 100 random banks with 0 to 20 accounts |
+| Expected | Loaded accounts equal the saved ones, in ascending order |
+| Actual | 100 of 100 as expected |
+| Verdict | Pass |
+
+## TC-SR02: Random broken record
+
+| Field | Value |
+|---|---|
+| Requirement / component | FS-01 |
+| Level / technique | Unit / Robustness testing |
+| Preconditions | Seed 42, clean build folder |
+| Inputs | 100 files with 0 to 9 valid records and one of 8 broken records |
+| Expected | FORMAT_ERROR at the broken line, no account loaded |
+| Actual | 100 of 100 as expected |
+| Verdict | Pass |
