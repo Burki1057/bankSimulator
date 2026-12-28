@@ -88,4 +88,4 @@ Full live `mutation.ps1` output is saved in `docs/mutation_all_results.txt`.
 | `F-M3-02` | `src/transactions.c` | `memset(&tx, 0, sizeof(&tx))` zeroed pointer size | Use `sizeof(tx)` across all 4 functions | Fixed (`TC-T02`, `-Wsizeof-pointer-memaccess`) |
 | `F-M3-03` | `src/transactions.c` | `created_this_session` vs `ACCOUNT_DISABLED` ordering | Check `created_this_session` before `ACCOUNT_DISABLED` | Fixed (`TC-T07d..e`, `TC-T18f..g`, `TC-T19d..e`, `TC-T20d..j`) |
 | `F-M3-04` | `src/transactions.c` | Decision mutant `M3-D` survived Phase A | Added exact `PAYBILL_LIMIT` (`200000L`) test `TC-T15b` | Killed (`3/3` M3) |
-| `F-M4-*` | `src/session.c`, `src/main.c` | No `F-M4-*` defect records committed in `docs/` yet | Pending Member 4 | Pending |
+| `F-M4-01..03` | `src/main.c`, `src/session.c` | `FR-01` active-account check, `FR-10` logout exit, `FS-01` stop on load error (`main.c`); `session.c` 0 defects; `LINE_LEN=256` noted | Fixed in `src/main.c` during pre-submission audit (`docs/failure_testing_member4.md`) | Fixed & Verified |
