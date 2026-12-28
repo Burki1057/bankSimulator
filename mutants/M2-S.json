@@ -3,6 +3,6 @@
   "author": "Member 2",
   "type": "statement",
   "file": "src/accounts.c",
-  "find": "a->status = ACCOUNT_DISABLED;\n    a->transaction_count++;",
-  "replace": "a->status = ACCOUNT_DISABLED;"
+  "find": "a->status = ACCOUNT_DISABLED;",
+  "replace": ""
 }
