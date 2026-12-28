@@ -1,9 +1,3 @@
-/*
- * tests/acceptance/test_acceptance.c
- * Uye 3 (Burak) - Acceptance (Kabul) test paketi.
- * Sartname Bolum 4.3 (Ahmet-Mehmet-Ayse), standart oturum limitleri,
- * Admin muafiyeti/ucretleri ve EOF/iptal senaryolarini dogrular.
- */
 #include <stdio.h>
 #include <string.h>
 
@@ -48,7 +42,6 @@ static int read_file_text(const char *path, char *buf, size_t cap) {
     return 1;
 }
 
-/* TC-A01: Sartname Bolum 4.3 Ahmet-Mehmet-Ayse standart oturum kabul testi ve birebir CSV cikti kontrolu. */
 static void tc_a01(void) {
     const char *acc_path = "tmp_a01_accounts.csv";
     const char *tx_path = "tmp_a01_transactions.csv";
@@ -69,6 +62,14 @@ static void tc_a01(void) {
     strcpy(g_session.owner, "Ahmet");
 
     if (tactions_withdrawal(&g_bank, &g_session, NULL, 1, 20000L) != TACTIONS_OK) ok = 0;
+
+    if (tactions_withdrawal(&g_bank, &g_session, NULL, 1, 30001L) != TACTIONS_ERR_SESSION_LIMIT) ok = 0;
+    if (g_bank.accounts[0].balance != 129995L ||
+        g_bank.accounts[0].transaction_count != 1 ||
+        g_session.withdrawn != 20000L ||
+        g_bank.history_count != 1) {
+        ok = 0;
+    }
     if (tactions_transfer(&g_bank, &g_session, NULL, 1, 2, 10000L) != TACTIONS_OK) ok = 0;
     if (tactions_payBill(&g_bank, &g_session, NULL, 1, COMPANY_EC, 5000L) != TACTIONS_OK) ok = 0;
 
@@ -100,7 +101,6 @@ static void tc_a01(void) {
     report_tc("TC-A01", ok, "Spec Section 4.3 Ahmet-Mehmet-Ayse mismatch");
 }
 
-/* TC-A02: Standart musteri oturum limitleri (500/1000/sirket basi 2000 TL) ve +0.01 TL asim reddi. */
 static void tc_a02(void) {
     int ok = 1;
     reset_env();
@@ -138,7 +138,6 @@ static void tc_a02(void) {
     report_tc("TC-A02", ok, "standard session limits failed");
 }
 
-/* TC-A03: Admin oturumunda limit muafiyeti, zorunlu SP/NP ucret kesintisi ve sahip dogrulamasi. */
 static void tc_a03(void) {
     int ok = 1;
     reset_env();
@@ -158,21 +157,17 @@ static void tc_a03(void) {
 
     g_session.role = ROLE_ADMIN;
 
-    /* Exceeds standard withdrawal limit (600.00) -> allowed for admin, SP fee 0.05 */
     if (tactions_withdrawal(&g_bank, &g_session, "Ahmet", 1, 60000L) != TACTIONS_OK) ok = 0;
     if (g_bank.accounts[0].balance != 439995L) ok = 0;
 
-    /* Wrong owner for admin -> rejected */
     if (tactions_withdrawal(&g_bank, &g_session, "Mehmet", 1, 1000L) != TACTIONS_ERR_OWNER_MISMATCH) ok = 0;
 
-    /* NP fee 0.10 */
     if (tactions_deposit(&g_bank, &g_session, "Mehmet", 2, 10000L) != TACTIONS_OK) ok = 0;
     if (g_bank.accounts[1].balance != 509990L) ok = 0;
 
     report_tc("TC-A03", ok, "admin unlimited/fee/owner verification failed");
 }
 
-/* TC-A04: Logout oncesi EOF iptali (diskteki CSV degismez) ve tumu reddedilen oturum (yalnizca baslik). */
 static void tc_a04(void) {
     const char *acc_path = "tmp_a04_accounts.csv";
     const char *tx_path = "tmp_a04_transactions.csv";
@@ -189,10 +184,9 @@ static void tc_a04(void) {
     g_session.role = ROLE_STANDARD;
     strcpy(g_session.owner, "Ahmet");
     if (tactions_deposit(&g_bank, &g_session, NULL, 1, 5000L) != TACTIONS_OK) ok = 0;
-    /* Simulated EOF before logout: do not call storage_save_session */
+
     if (!read_file_text(acc_path, buf, sizeof(buf)) || strcmp(buf, initial_acc) != 0) ok = 0;
 
-    /* All-rejected session -> header-only transactions.csv */
     reset_env();
     if (storage_load_accounts(&g_bank, acc_path, NULL) != STORAGE_OK) ok = 0;
     g_session.role = ROLE_STANDARD;

@@ -8,12 +8,12 @@ M3-S (statement) KILLED: FAIL TC-T11 (line 217)
 M3-V (value) KILLED: FAIL TC-T01 (line 69), FAIL TC-T06 (line 131), FAIL TC-T08b (line 187)
 Valid: 6, killed: 5
 
-# Phase B: Final Mutation Run (After TC-T15b and full branch coverage)
+# Phase B: Final Mutation Run (After TC-T15b, comment strip, and full branch coverage)
 Baseline: all tests pass
 M1-D (decision) KILLED: FAIL TC-L03
 M1-S (statement) KILLED: FAIL TC-L18
 M1-V (value) KILLED: FAIL TC-L03
-M3-D (decision) KILLED: FAIL TC-T15b (line 298)
-M3-S (statement) KILLED: FAIL TC-T11 (line 235), FAIL TC-T20k (line 520), FAIL TC-T20l (line 527)
-M3-V (value) KILLED: FAIL TC-T01 (line 84), FAIL TC-T06 (line 146), FAIL TC-T08b (line 204), FAIL TC-T19h (line 443)
+M3-D (decision) KILLED: FAIL TC-T15b (line 264)
+M3-S (statement) KILLED: FAIL TC-T11 (line 206), FAIL TC-T20k (line 477), FAIL TC-T20l (line 484), FAIL admin_money: accounts.csv
+M3-V (value) KILLED: FAIL TC-T01 (line 68), FAIL TC-T06 (line 125), FAIL TC-T08b (line 179), FAIL TC-T19h (line 401)
 Valid: 6, killed: 6

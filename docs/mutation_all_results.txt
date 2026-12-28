@@ -1,0 +1,14 @@
+Baseline: all tests pass
+M1-D (decision) KILLED: FAIL TC-L03
+M1-S (statement) KILLED: FAIL TC-L18
+M1-V (value) KILLED: FAIL TC-L03
+M2-D (decision) KILLED: 
+M2-S (statement) KILLED: FAIL TC-CSV05 accounts.csv content, FAIL admin_session: console, accounts.csv, transactions.csv
+M2-V (value) KILLED: 
+M3-D (decision) KILLED: FAIL TC-T15b (line 264)
+M3-S (statement) KILLED: FAIL TC-T11 (line 206), FAIL TC-T20k (line 477), FAIL TC-T20l (line 484), FAIL admin_money: accounts.csv
+M3-V (value) KILLED: FAIL TC-T01 (line 68), FAIL TC-T06 (line 125), FAIL TC-T08b (line 179), FAIL TC-T19h (line 401)
+M4-D (decision) KILLED: FAIL line 21: !session_login(&s, ROLE_ADMIN, NULL), FAIL line 22: s.role == ROLE_STANDARD && strcmp(s.owner, "Ahmet") == 0
+M4-S (statement) KILLED: FAIL line 19: strcmp(s.owner, "Ahmet") == 0, FAIL line 22: s.role == ROLE_STANDARD && strcmp(s.owner, "Ahmet") == 0, FAIL standard_session: console, accounts.csv, transactions.csv
+M4-V (value) KILLED: FAIL line 20: !session_is_admin(&s), FAIL line 31: session_is_admin(&s), FAIL admin_money: console, accounts.csv, transactions.csv, FAIL admin_session: console, accounts.csv, transactions.csv, FAIL cancelled_session: console, FAIL eof_account_number: console, FAIL eof_admin_name: console, FAIL eof_amount: console, FAIL eof_company: console, FAIL eof_target: console, FAIL standard_session: console, accounts.csv, transactions.csv
+Valid: 12, killed: 12
