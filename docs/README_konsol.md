@@ -8,6 +8,9 @@ Each input is entered on a separate line.
 | login | Session type | Session type, Name |
 | logout | - | - |
 | withdrawal | Name, Account number, Amount | Account number, Amount |
+| deposit | Name, Account number, Amount | Account number, Amount |
+| transfer | Name, Account number, Target account number, Amount | Account number, Target account number, Amount |
+| paybill | Name, Account number, Company, Amount | Account number, Company, Amount |
 | create | Name, Account number, Initial balance | not authorized |
 | delete, disable, changeplan | Name, Account number | not authorized |
 
