@@ -82,7 +82,7 @@ Full live `mutation.ps1` output is saved in `docs/mutation_all_results.txt`.
 | `F-M1-01` | `src/storage.c` | Second load appended accounts again | Reset `account_count` before loading | Fixed (`TC-L22`) |
 | `F-M1-02` | `src/storage.c` | Empty record (`ACCOUNT_NONE`) saved as disabled | Save only active and disabled accounts | Fixed (`TC-W09`) |
 | `F-M2-01` | `src/accounts.c` | `initial_balance > BALANCE_MAX` boundary (`M2-D`) | Keep strict `>` comparison | Verified (`test_create`) |
-| `F-M2-02` | `src/accounts.c` | Missing `transaction_count++` on disable (`M2-S`) | Increment `transaction_count` on `ACCOUNT_DISABLED` | Verified (`test_disable`) |
+| `F-M2-02` | `src/accounts.c` | `a->status = ACCOUNT_DISABLED;` removal (`mutants/M2-S.json`, updated in `a8ecba8`; Member 2 draft noted `transaction_count++`) | Keep `a->status = ACCOUNT_DISABLED;` and `transaction_count++` on `ACCOUNT_DISABLED` | Verified (`test_disable`, `TC-CSV05`, `admin_session`) |
 | `F-M2-03` | `src/validate.c` | Owner length upper bound `len <= 20` (`M2-V`) | Enforce `len <= 20` | Verified (`test_owner`) |
 | `F-M3-01` | `src/transactions.c` | `tactions_calculateFee` used placeholder 100/200 | Use `FEE_SP` (5L) and `FEE_NP` (10L) | Fixed (`TC-T01`, `TC-T02`, `TC-T06`) |
 | `F-M3-02` | `src/transactions.c` | `memset(&tx, 0, sizeof(&tx))` zeroed pointer size | Use `sizeof(tx)` across all 4 functions | Fixed (`TC-T02`, `-Wsizeof-pointer-memaccess`) |
