@@ -1,0 +1,106 @@
+Date:     2026-12-28 19:16:22 +03:00
+Branch:   feat/transactions
+Base:     57eed25
+Command:  powershell -ExecutionPolicy Bypass -File .\run_m3_tests.ps1
+
+== test_transactions ==
+PASS TC-T01
+PASS TC-T02
+PASS TC-T03a
+PASS TC-T03b
+PASS TC-T03c
+PASS TC-T04a
+PASS TC-T04b
+PASS TC-T05a
+PASS TC-T05b
+PASS TC-T05c
+PASS TC-T06
+PASS TC-T07a
+PASS TC-T07b
+PASS TC-T07c
+PASS TC-T07d
+PASS TC-T07e
+PASS TC-T07f
+PASS TC-T07g
+PASS TC-T07h
+PASS TC-T08a
+PASS TC-T08b
+PASS TC-T09a
+PASS TC-T09b
+PASS TC-T10a
+PASS TC-T10b
+PASS TC-T11
+PASS TC-T12a
+PASS TC-T12b
+PASS TC-T12c
+PASS TC-T13a
+PASS TC-T13b
+PASS TC-T13c
+PASS TC-T14a
+PASS TC-T14b
+PASS TC-T15a
+PASS TC-T15b
+PASS TC-T16
+PASS TC-T17a
+PASS TC-T17b
+PASS TC-T17c
+PASS TC-T17d
+PASS TC-T17e
+PASS TC-T17f
+PASS TC-T18a
+PASS TC-T18b
+PASS TC-T18c
+PASS TC-T18d
+PASS TC-T18e
+PASS TC-T18f
+PASS TC-T18g
+PASS TC-T18h
+PASS TC-T18i
+PASS TC-T18j
+PASS TC-T18k
+PASS TC-T19a
+PASS TC-T19b
+PASS TC-T19c
+PASS TC-T19d
+PASS TC-T19e
+PASS TC-T19f
+PASS TC-T19g
+PASS TC-T19h
+PASS TC-T19i
+PASS TC-T19j
+PASS TC-T20a
+PASS TC-T20b
+PASS TC-T20c
+PASS TC-T20d
+PASS TC-T20e
+PASS TC-T20f
+PASS TC-T20g
+PASS TC-T20h
+PASS TC-T20i
+PASS TC-T20j
+PASS TC-T20k
+PASS TC-T20l
+PASS TC-T20m
+PASS TC-T20n
+Failures: 0
+== test_integration ==
+PASS TC-I01
+PASS TC-I02
+PASS TC-I03
+PASS TC-I04
+PASS TC-I05
+PASS TC-I06
+== test_acceptance ==
+PASS TC-A01
+PASS TC-A02
+PASS TC-A03
+PASS TC-A04
+== test_random ==
+Random/robustness testleri basliyor (seed=42)...
+[OK] test_random_money: 200/200 senaryo gecti.
+[OK] test_random_accounts: 200/200 senaryo gecti (toplam 19 hesap acildi).
+[OK] test_random_round_trip: 100/100 senaryo gecti.
+[OK] test_random_broken_file: 100/100 senaryo gecti.
+[OK] test_random_session: 200/200 senaryo gecti.
+[OK] test_random_transactions: 300/300 senaryo gecti.
+Tum random testler basariyla tamamlandi.

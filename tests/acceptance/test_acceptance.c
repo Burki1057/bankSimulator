@@ -48,7 +48,7 @@ static int read_file_text(const char *path, char *buf, size_t cap) {
     return 1;
 }
 
-/* TC-A01: Sartname Bolum 4.3 Ahmet-Mehmet-Ayse standart oturum kabul testi ve birebir CSV cikti kontrolu. */
+/* TC-A01: Sartname Bolum 4.3 Ahmet-Mehmet-Ayse standart oturum kabul testi (300.01 TL limit asim reddi ve GR-06 koruma dahil) ve birebir CSV cikti kontrolu. */
 static void tc_a01(void) {
     const char *acc_path = "tmp_a01_accounts.csv";
     const char *tx_path = "tmp_a01_transactions.csv";
@@ -69,6 +69,14 @@ static void tc_a01(void) {
     strcpy(g_session.owner, "Ahmet");
 
     if (tactions_withdrawal(&g_bank, &g_session, NULL, 1, 20000L) != TACTIONS_OK) ok = 0;
+    /* Bolum 4.3 adimi: ikinci 300.01 TL (30001 kr) cekim denemesi 500.00 TL oturum limitini asar -> reddedilir ve GR-06 korunur */
+    if (tactions_withdrawal(&g_bank, &g_session, NULL, 1, 30001L) != TACTIONS_ERR_SESSION_LIMIT) ok = 0;
+    if (g_bank.accounts[0].balance != 129995L ||
+        g_bank.accounts[0].transaction_count != 1 ||
+        g_session.withdrawn != 20000L ||
+        g_bank.history_count != 1) {
+        ok = 0;
+    }
     if (tactions_transfer(&g_bank, &g_session, NULL, 1, 2, 10000L) != TACTIONS_OK) ok = 0;
     if (tactions_payBill(&g_bank, &g_session, NULL, 1, COMPANY_EC, 5000L) != TACTIONS_OK) ok = 0;
 
