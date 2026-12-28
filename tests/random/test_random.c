@@ -226,17 +226,10 @@ static void test_random_broken_file(int iterations) {
            iterations, iterations);
 }
 
-/* =========================================================================
- * Uye 3 (Burak): Para islemleri (withdrawal, deposit, transfer, payBill)
- * icin sabit seed (srand(42)) altinda 300 rastgele shotgun senaryosu.
- * GR-06 (reddedilen islemde tam durum degismezligi), GR-04 (standart limitler)
- * ve GR-03/FS-03 (bakiye sinirlari ve gecmis tutarliligi) degismezlerini dogrular.
- * ========================================================================= */
 static Bank tx_snap_bank;
 static Session tx_session;
 static Session tx_snap_session;
 
-/* Ortak Bank ve oturum durumunu 5 farkli hesap durumuyla (aktif/pasif/kilitli/silinmis) kurar. */
 static void tx_init_bank(void) {
     bank_free(&bank);
     memset(&bank, 0, sizeof(bank));
@@ -276,13 +269,11 @@ static void tx_init_bank(void) {
     strcpy(bank.accounts[4].owner, "Silinen");
 }
 
-/* Islem oncesi Bank ve Session durumunun bellek kopyasini alir (GR-06 karsilastirmasi). */
 static void tx_snapshot_state(void) {
     memcpy(&tx_snap_bank, &bank, sizeof(Bank));
     memcpy(&tx_snap_session, &tx_session, sizeof(Session));
 }
 
-/* Reddedilen islem sonrasi hicbir verinin degismedigini dogrular (GR-06). */
 static int tx_snapshots_equal(void) {
     if (memcmp(tx_snap_bank.accounts, bank.accounts,
                bank.account_count * sizeof(Account)) != 0) {
@@ -294,7 +285,6 @@ static int tx_snapshots_equal(void) {
     return 1;
 }
 
-/* Sinir degerleri ile rastgele pozitif kurus tutarlarini karisik olarak uretir. */
 static Kurus tx_pick_amount(void) {
     static const Kurus boundary_amounts[] = {
         -100L, 0L, 1L, 5L, 10L, 50000L, 50001L, 100000L, 200000L, 9999999L
@@ -306,7 +296,6 @@ static Kurus tx_pick_amount(void) {
     return (Kurus)((r % 60000) + 1);
 }
 
-/* N adet rastgele para islemi calistirip GR-06, GR-03, GR-04 ve FS-03 degismezlerini denetler. */
 static void test_random_transactions(int iterations) {
     static const char *owners[] = { "Ali", "Veli", "Other", "" };
     int passed = 0;
@@ -317,7 +306,7 @@ static void test_random_transactions(int iterations) {
         }
 
         int op = rand() % 4;
-        int acc_id = (rand() % 6) + 1; /* 1..5 + eksik 6 */
+        int acc_id = (rand() % 6) + 1;
         int tgt_id = (rand() % 6) + 1;
         Kurus amt = tx_pick_amount();
         Company comp = (Company)(rand() % (COMPANY_COUNT + 1));

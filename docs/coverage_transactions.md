@@ -18,15 +18,15 @@ Line coverage is used to estimate statement coverage, since `src/transactions.c`
 ## Lines not executed
 | Line | Code | Reason |
 |---|---|---|
-| 86 | `return TACTIONS_ERR_HISTORY_ALLOC;` (`withdrawal`) | Needs `realloc` memory fault injection in `history_add` |
-| 158 | `return TACTIONS_ERR_HISTORY_ALLOC;` (`deposit`) | Needs `realloc` memory fault injection in `history_add` |
-| 237 | `return TACTIONS_ERR_HISTORY_ALLOC;` (`payBill`) | Needs `realloc` memory fault injection in `history_add` |
-| 328 | `return TACTIONS_ERR_HISTORY_ALLOC;` (`transfer`) | Needs `realloc` memory fault injection in `history_add` |
+| 68 | `return TACTIONS_ERR_HISTORY_ALLOC;` (`withdrawal`) | Needs `realloc` memory fault injection in `history_add` |
+| 128 | `return TACTIONS_ERR_HISTORY_ALLOC;` (`deposit`) | Needs `realloc` memory fault injection in `history_add` |
+| 193 | `return TACTIONS_ERR_HISTORY_ALLOC;` (`payBill`) | Needs `realloc` memory fault injection in `history_add` |
+| 271 | `return TACTIONS_ERR_HISTORY_ALLOC;` (`transfer`) | Needs `realloc` memory fault injection in `history_add` |
 
 ## Branch outcomes not taken
 | Line | Outcomes | Reason |
 |---|---|---|
-| 85 | 1 (`!history_add(...)` true) | Needs `realloc` memory fault injection |
-| 157 | 1 (`!history_add(...)` true) | Needs `realloc` memory fault injection |
-| 236 | 1 (`!history_add(...)` true) | Needs `realloc` memory fault injection |
-| 327 | 1 (`!history_add(...)` true) | Needs `realloc` memory fault injection |
+| 67 | 1 (`!history_add(...)` true) | Needs `realloc` memory fault injection |
+| 127 | 1 (`!history_add(...)` true) | Needs `realloc` memory fault injection |
+| 192 | 1 (`!history_add(...)` true) | Needs `realloc` memory fault injection |
+| 270 | 1 (`!history_add(...)` true) | Needs `realloc` memory fault injection |

@@ -49,9 +49,9 @@ Gray-Box test selection rationale:
 | Lines executed | 79.78% (142 of 178) | 97.66% (167 of 171) |
 | Branch outcomes taken | 63.48% (113 of 178) | 97.67% (168 of 172) |
 
-Only the 4 `history_add` allocation-failure lines (`86, 158, 237, 328`) remain unexecuted without memory fault injection (`docs/coverage_transactions.md`).
+Only the 4 `history_add` allocation-failure lines (`68, 128, 193, 271`) remain unexecuted without memory fault injection (`docs/coverage_transactions.md`).
 
-Data flow analysis on `tactions_withdrawal` (`docs/data_flow_member3.md`) covers 3 variables (`expectedOwner` with multiple `Def`s at lines 49, 52, 56; `amountKurus`; `fee`) and satisfies all 5 PDF Section 6.2 criteria (`All-Defs`, `All-P-Uses`, `All-P-Uses/Some-C-Uses`, `All-C-Uses/Some-P-Uses`, `All-Uses`) plus `All-DU-Paths` at 100% of feasible pairs and paths.
+Data flow analysis on `tactions_withdrawal` (`docs/data_flow_member3.md`) covers 3 variables (`expectedOwner` with multiple `Def`s at lines 34, 37, 41; `amountKurus`; `fee`) and satisfies all 5 PDF Section 6.2 criteria (`All-Defs`, `All-P-Uses`, `All-P-Uses/Some-C-Uses`, `All-C-Uses/Some-P-Uses`, `All-Uses`) plus `All-DU-Paths` at 100% of feasible pairs and paths.
 
 ## 5. Consolidated Team Mutation Testing (All 12 Mutants)
 Full live `mutation.ps1` output is saved in `docs/mutation_all_results.txt`.
@@ -59,22 +59,22 @@ Full live `mutation.ps1` output is saved in `docs/mutation_all_results.txt`.
 **Mutation Score Formula:** `Mutation score (%) = 100 × K / (M - E)` where `M` = valid mutants, `E` = justified equivalent mutants (`0`), and `K` = killed mutants.
 - **Member 3 Initial (Phase A):** `M = 3, E = 0, K = 2` -> `100 × 2 / (3 - 0) = 66.7%` (`M3-D` survived)
 - **Member 3 Final (Phase B):** `M = 3, E = 0, K = 3` -> `100 × 3 / (3 - 0) = 100.0%`
-- **Active Valid Repo Total (`mutation.ps1`):** `M = 11, E = 0, K = 11` -> `100 × 11 / (11 - 0) = 100.0%` (`M2-S` is `INVALID` on Windows CRLF)
+- **Active Valid Repo Total (`mutation.ps1`):** `M = 12, E = 0, K = 12` -> `100 × 12 / (12 - 0) = 100.0%` (`M2-S` Windows CRLF fix merged via `a8ecba8`)
 
 | Member | Initial Score (Phase A) | Final Score (Phase B) | Source / Notes |
 |---|---|---|---|
 | Member 1 (`M1-V`, `M1-D`, `M1-S`) | 3 / 3 (100%) | 3 / 3 (100%) | `docs/mutation_member1_results.txt`; all 3 killed in `mutation.ps1` |
-| Member 2 (`M2-V`, `M2-D`, `M2-S`) | 3 / 3 (100%) | 2 / 2 valid killed (`M2-S` INVALID on Windows CRLF) | `docs/mutation_member2_results.txt` (3/3); in live `mutation.ps1`, `M2-S.json` `\n` fails to match CRLF in `src/accounts.c` |
+| Member 2 (`M2-V`, `M2-D`, `M2-S`) | 3 / 3 (100%) | 3 / 3 (100%) | `docs/mutation_member2_results.txt` and `a8ecba8` (`M2-S.json` Windows CRLF fix) |
 | Member 3 (`M3-V`, `M3-D`, `M3-S`) | 2 / 3 (66.7%, `M3-D` survived) | 3 / 3 (100%) | `docs/mutation_member3_results.txt`; `M3-D` killed by `TC-T15b` |
 | Member 4 (`M4-V`, `M4-D`, `M4-S`) | Not recorded separately | 3 / 3 (100%) | `docs/report_member4.md`; all 3 killed in `mutation.ps1` |
-| **Live `mutation.ps1` Total** | **—** | **11 / 11 valid killed (100.0% of valid; `M2-S` INVALID on CRLF)** | `docs/mutation_all_results.txt` |
+| **Live `mutation.ps1` Total** | **—** | **12 / 12 valid killed (100.0%)** | `docs/mutation_all_results.txt` |
 
 ### 5.1 Member 3 Mutant Observable Behavioral Differences
 | Mutant | Type & Location | Single Change (`find` -> `replace`) | Killing Test ID(s) | Observable Behavioral Difference (Original vs Mutant) |
 |---|---|---|---|---|
-| `M3-V` | Value (`src/transactions.c:15`) | `return FEE_NP;` -> `return FEE_SP;` | `TC-T01`, `TC-T06`, `TC-T08b`, `TC-T19h` | Original charges `10` kurus (`0.10 TL`) on `PLAN_NP` operations; mutant charges `5` kurus (`0.05 TL`), leaving `NP` post-transaction balances `+0.05 TL` too high and returning `5` instead of `10` from `tactions_calculateFee(PLAN_NP)`. |
-| `M3-D` | Decision (`src/transactions.c:219`) | `amountKurus > PAYBILL_LIMIT - session->paid[company]` -> `amountKurus >= PAYBILL_LIMIT - session->paid[company]` | `TC-T15b` | Original accepts a `ROLE_STANDARD` bill payment reaching the exact `2,000.00 TL` (`200000` kurus) per-company limit (`TACTIONS_OK`, balance deducted, history recorded); mutant rejects the exact-boundary payment with `TACTIONS_ERR_SESSION_LIMIT` and leaves state unchanged. |
-| `M3-S` | Statement (`src/transactions.c:333`) | `target->transaction_count += 1;` -> `;` | `TC-T11`, `TC-T20k`, `TC-T20l` | Original increments both `source->transaction_count` and `target->transaction_count` by `+1` on an accepted transfer (`FS-02`); mutant leaves `target->transaction_count` unchanged (`+0`) while still updating balances and source count. |
+| `M3-V` | Value (`src/transactions.c:10`) | `return FEE_NP;` -> `return FEE_SP;` | `TC-T01`, `TC-T06`, `TC-T08b`, `TC-T19h` | Original charges `10` kurus (`0.10 TL`) on `PLAN_NP` operations; mutant charges `5` kurus (`0.05 TL`), leaving `NP` post-transaction balances `+0.05 TL` too high and returning `5` instead of `10` from `tactions_calculateFee(PLAN_NP)`. |
+| `M3-D` | Decision (`src/transactions.c:177`) | `amountKurus > PAYBILL_LIMIT - session->paid[company]` -> `amountKurus >= PAYBILL_LIMIT - session->paid[company]` | `TC-T15b` | Original accepts a `ROLE_STANDARD` bill payment reaching the exact `2,000.00 TL` (`200000` kurus) per-company limit (`TACTIONS_OK`, balance deducted, history recorded); mutant rejects the exact-boundary payment with `TACTIONS_ERR_SESSION_LIMIT` and leaves state unchanged. |
+| `M3-S` | Statement (`src/transactions.c:276`) | `target->transaction_count += 1;` -> `;` | `TC-T11`, `TC-T20k`, `TC-T20l` | Original increments both `source->transaction_count` and `target->transaction_count` by `+1` on an accepted transfer (`FS-02`); mutant leaves `target->transaction_count` unchanged (`+0`) while still updating balances and source count. |
 
 ## 6. Consolidated Team Failure Testing (`F-M1`–`F-M4`)
 | ID | Module | Defect | Fix | Status |

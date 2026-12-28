@@ -1,10 +1,3 @@
-/*
- * tests/unit/test_transactions.c
- * Uye 3 (Burak) - Para islemleri modulu (src/transactions.c) unit testleri.
- *
- * Bolum A (TC-T01..TC-T15b): Temel Black-Box, Sinir Degerleri (BVA) ve M3-D Mutasyon testleri.
- * Bolum B (TC-T16..TC-T20n): White-Box / gcov eksik dal kapatma ve GR-06 degismezlik testleri.
- */
 #include <stdio.h>
 #include <string.h>
 
@@ -14,7 +7,6 @@ static Bank bank;
 static Session session;
 static int failures = 0;
 
-/* Her test durumunu PASS/FAIL TC-Txx formatinda basar; mutation.ps1 FAIL satirini yakalar. */
 #define CHECK(id, condition)                                  \
     do {                                                      \
         if (condition) {                                      \
@@ -25,7 +17,6 @@ static int failures = 0;
         }                                                     \
     } while (0)
 
-/* Her testten once temiz 2 hesapli (Arsenal SP, Chelsea NP) banka ve Standart oturum kurar. */
 static void setup_env(void)
 {
     bank_free(&bank);
@@ -54,7 +45,6 @@ static void setup_env(void)
     strcpy(session.owner, "Arsenal");
 }
 
-/* GR-06 dogrulamasi: reddedilen islemden sonra bakiye, sayac, gecmis ve oturumun degismedigini kontrol eder. */
 static int state_unchanged(Kurus bal0, long tx0, Kurus bal1, long tx1,
                            size_t hist_cnt, Kurus withdrawn, Kurus transferred,
                            Kurus paid_ec, Kurus paid_cq, Kurus paid_fi)
@@ -75,16 +65,9 @@ int main(void)
 {
     TransactionStatus st;
 
-    /* =====================================================================
-     * BOLUM A (TC-T01..TC-T15b): Temel Black-Box, Sinir Degerleri (BVA) ve M3-D Mutasyon Testleri
-     * ===================================================================== */
-
-    /* --- WITHDRAWAL (FR-02) --- */
-    /* TC-T01: SP (5 kr) ve NP (10 kr) ucret hesaplamasini dogrular (GR-05). */
     CHECK("TC-T01", tactions_calculateFee(PLAN_SP) == FEE_SP &&
                     tactions_calculateFee(PLAN_NP) == FEE_NP);
 
-    /* TC-T02: Withdrawal happy path (SP fee 5L, history & session updated) */
     setup_env();
     st = tactions_withdrawal(&bank, &session, NULL, 1, 20000L);
     CHECK("TC-T02", st == TACTIONS_OK &&
@@ -98,7 +81,6 @@ int main(void)
                     bank.history[0].target_id == 0 &&
                     bank.history[0].company == COMPANY_NONE);
 
-    /* TC-T03: Withdrawal session limit BVA (50000L) & GR-06 invariance */
     setup_env();
     st = tactions_withdrawal(&bank, &session, NULL, 1, 20000L);
     CHECK("TC-T03a", st == TACTIONS_OK);
@@ -112,7 +94,6 @@ int main(void)
                      session.withdrawn == 50000L &&
                      bank.history_count == 2);
 
-    /* TC-T04: Withdrawal insufficient funds due to fee & exact zero balance */
     setup_env();
     bank.accounts[0].balance = 1000L;
     st = tactions_withdrawal(&bank, &session, NULL, 1, 1000L);
@@ -124,7 +105,6 @@ int main(void)
                      bank.accounts[0].transaction_count == 1 &&
                      session.withdrawn == 995L);
 
-    /* TC-T05: Admin withdrawal (limit exempt, fee still charged, ownerInput required) */
     setup_env();
     session.role = ROLE_ADMIN;
     st = tactions_withdrawal(&bank, &session, "Arsenal", 1, 60000L);
@@ -139,7 +119,6 @@ int main(void)
     CHECK("TC-T05c", st == TACTIONS_ERR_OWNER_MISMATCH &&
                      state_unchanged(89995L, 1, 50000L, 0, 1, 0L, 0L, 0L, 0L, 0L));
 
-    /* TC-T06: NP plan fee on withdrawal */
     setup_env();
     bank.accounts[0].plan = PLAN_NP;
     st = tactions_withdrawal(&bank, &session, NULL, 1, 10000L);
@@ -147,7 +126,6 @@ int main(void)
                     bank.accounts[0].balance == 139990L &&
                     bank.accounts[0].transaction_count == 1);
 
-    /* TC-T07: GR-06 invariance on common error codes */
     setup_env();
     st = tactions_withdrawal(&bank, &session, NULL, 1, 0L);
     CHECK("TC-T07a", st == TACTIONS_ERR_INVALID_AMOUNT &&
@@ -184,14 +162,11 @@ int main(void)
     CHECK("TC-T07g", st == TACTIONS_ERR_NOT_LOGGED_IN &&
                      state_unchanged(150000L, 0, 50000L, 0, 0, 0L, 0L, 0L, 0L, 0L));
 
-    /* TC-T07h: Tanimsiz rol (99) reddedilir, durum degismez. */
     session.role = (Role)99;
     st = tactions_withdrawal(&bank, &session, NULL, 1, 1000L);
     CHECK("TC-T07h", st == TACTIONS_ERR_ROLE_NOT_FOUND &&
                      state_unchanged(150000L, 0, 50000L, 0, 0, 0L, 0L, 0L, 0L, 0L));
 
-    /* --- DEPOSIT (FR-05) --- */
-    /* TC-T08: Standart ve Admin para yatirmada aninda bakiye artisi ve SP/NP ucretini dogrular. */
     setup_env();
     st = tactions_deposit(&bank, &session, NULL, 1, 10000L);
     CHECK("TC-T08a", st == TACTIONS_OK &&
@@ -206,7 +181,6 @@ int main(void)
                      bank.accounts[1].transaction_count == 1 &&
                      bank.history_count == 2);
 
-    /* TC-T09: Deposit underflow (balance + amount < fee) */
     setup_env();
     bank.accounts[0].balance = 0L;
     st = tactions_deposit(&bank, &session, NULL, 1, 4L);
@@ -217,7 +191,6 @@ int main(void)
                      bank.accounts[0].balance == 0L &&
                      bank.accounts[0].transaction_count == 1);
 
-    /* TC-T10: Deposit BALANCE_MAX (9999999L) exact boundary & overflow */
     setup_env();
     bank.accounts[0].balance = 9999000L;
     st = tactions_deposit(&bank, &session, NULL, 1, 1005L);
@@ -228,8 +201,6 @@ int main(void)
                      bank.accounts[0].balance == BALANCE_MAX &&
                      bank.accounts[0].transaction_count == 1);
 
-    /* --- TRANSFER (FR-03) --- */
-    /* TC-T11: Basarili havale; ucret yalnizca kaynaktan kesilir, iki hesap sayaci +1 artar (FS-02). */
     setup_env();
     st = tactions_transfer(&bank, &session, NULL, 1, 2, 20000L);
     CHECK("TC-T11", st == TACTIONS_OK &&
@@ -244,7 +215,6 @@ int main(void)
                     bank.history[0].target_id == 2 &&
                     bank.history[0].amount == 20000L);
 
-    /* TC-T12: Transfer error cases & GR-06 invariance */
     setup_env();
     st = tactions_transfer(&bank, &session, NULL, 1, 1, 1000L);
     CHECK("TC-T12a", st == TACTIONS_ERR_SAME_ACCOUNT &&
@@ -259,8 +229,6 @@ int main(void)
     CHECK("TC-T12c", st == TACTIONS_ERR_BALANCE_OVERFLOW &&
                      state_unchanged(150000L, 0, 9999000L, 0, 0, 0L, 0L, 0L, 0L, 0L));
 
-    /* --- PAYBILL (FR-04) --- */
-    /* TC-T13: EC, CQ, FI sirketleri icin fatura odeme ve sirket bazli limit bagimsizligini dogrular. */
     setup_env();
     bank.accounts[0].balance = 500000L;
     st = tactions_payBill(&bank, &session, NULL, 1, COMPANY_EC, 50000L);
@@ -278,7 +246,6 @@ int main(void)
     CHECK("TC-T13c", st == TACTIONS_OK &&
                      session.paid[COMPANY_FI] == 50000L);
 
-    /* TC-T14: PayBill invalid company & above limit (200001L) */
     setup_env();
     bank.accounts[0].balance = 500000L;
     st = tactions_payBill(&bank, &session, NULL, 1, COMPANY_NONE, 1000L);
@@ -288,7 +255,6 @@ int main(void)
     CHECK("TC-T14b", st == TACTIONS_ERR_SESSION_LIMIT &&
                      state_unchanged(500000L, 0, 50000L, 0, 0, 0L, 0L, 0L, 0L, 0L));
 
-    /* TC-T15: PayBill exact PAYBILL_LIMIT (200000L) boundary (Phase B) */
     setup_env();
     bank.accounts[0].balance = 500000L;
     st = tactions_payBill(&bank, &session, NULL, 1, COMPANY_EC, 100000L);
@@ -301,14 +267,8 @@ int main(void)
                      session.paid[COMPANY_EC] == PAYBILL_LIMIT &&
                      bank.history_count == 2);
 
-    /* =====================================================================
-     * BOLUM B (TC-T16..TC-T20n): White-Box / gcov Eksik Dal Kapatma Testleri
-     * ===================================================================== */
-
-    /* TC-T16: Gecersiz plan degeri (99) icin ucretin 0 dondugunu dogrular. */
     CHECK("TC-T16", tactions_calculateFee((Plan)99) == 0);
 
-    /* TC-T17: Withdrawal remaining branches + Admin insufficient funds DU-path */
     setup_env();
     st = tactions_withdrawal(NULL, &session, NULL, 1, 1000L);
     CHECK("TC-T17a", st == TACTIONS_ERR_NOT_LOGGED_IN &&
@@ -335,7 +295,6 @@ int main(void)
     CHECK("TC-T17f", st == TACTIONS_ERR_INSUFFICIENT_FUNDS &&
                      state_unchanged(150000L, 0, 50000L, 0, 0, 0L, 0L, 0L, 0L, 0L));
 
-    /* TC-T18: Deposit remaining branches & GR-06 invariance */
     setup_env();
     st = tactions_deposit(NULL, &session, NULL, 1, 1000L);
     CHECK("TC-T18a", st == TACTIONS_ERR_NOT_LOGGED_IN &&
@@ -392,7 +351,6 @@ int main(void)
                      bank.accounts[0].transaction_count == 1 &&
                      bank.history_count == 1);
 
-    /* TC-T19: PayBill remaining branches & Admin payBill */
     setup_env();
     st = tactions_payBill(NULL, &session, NULL, 1, COMPANY_EC, 1000L);
     CHECK("TC-T19a", st == TACTIONS_ERR_NOT_LOGGED_IN &&
@@ -455,7 +413,6 @@ int main(void)
     CHECK("TC-T19j", st == TACTIONS_ERR_INSUFFICIENT_FUNDS &&
                      state_unchanged(1000L, 0, 50000L, 0, 0, 0L, 0L, 0L, 0L, 0L));
 
-    /* TC-T20: Transfer remaining branches, TRANSFER_LIMIT BVA, and Admin transfer */
     setup_env();
     st = tactions_transfer(NULL, &session, NULL, 1, 2, 1000L);
     CHECK("TC-T20a", st == TACTIONS_ERR_NOT_LOGGED_IN &&
