@@ -218,7 +218,7 @@ The scripts are written for Windows PowerShell.
 | Command | What it does |
 |---|---|
 | `powershell -ExecutionPolicy Bypass -File .\run_tests.ps1` | Unit, random, CSV output and console tests. Log: `build/test_log.txt` |
-| `powershell -ExecutionPolicy Bypass -File .\run_m3_tests.ps1` | Transaction unit, integration, acceptance and random transaction tests |
+| `powershell -ExecutionPolicy Bypass -File .\run_m3_tests.ps1` | Transaction unit, integration, acceptance and random tests |
 | `powershell -ExecutionPolicy Bypass -File .\run_console_tests.ps1` | Console tests only |
 | `powershell -ExecutionPolicy Bypass -File .\coverage.ps1` | Statement and branch coverage with gcov |
 | `powershell -ExecutionPolicy Bypass -File .\mutation.ps1` | Runs the mutants in `mutants/` against `run_tests.ps1`. Results: `build/mutation/results.txt` |
@@ -236,6 +236,7 @@ A console test case is a folder in `tests/console/` with `input.txt`, `expected_
 | `tests/` | Unit, integration, acceptance, random, output and console tests |
 | `mutants/` | Mutant definitions |
 | `docs/` | Test plan, traceability matrices, reports and results |
+| `reports/` | Final project report |
 
 ## Known limitations
 
