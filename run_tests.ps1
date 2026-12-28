@@ -13,7 +13,7 @@ function Log($text) {
 $sources = @(Get-ChildItem "$root\src\*.c" |
              Where-Object { $_.Name -ne "main.c" } |
              ForEach-Object { $_.FullName })
-$tests = @(Get-ChildItem "$root\tests\unit\test_*.c", "$root\tests\random\test_*.c", "$root\tests\output\test_*.c")
+$tests = @(Get-ChildItem "$root\tests\unit\test_*.c", "$root\tests\integration\test_*.c", "$root\tests\acceptance\test_*.c", "$root\tests\random\test_*.c", "$root\tests\output\test_*.c")
 $failed = 0
 
 Log "Commit:   $(git -C $root rev-parse --short HEAD)"
