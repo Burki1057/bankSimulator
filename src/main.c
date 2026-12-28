@@ -27,6 +27,17 @@ static bool ask(const char *prompt, char *buf)
     return true;
 }
 
+static bool has_active_account(const Bank *b, const char *owner)
+{
+    for (size_t i = 0; i < b->account_count; i++) {
+        if (b->accounts[i].status == ACCOUNT_ACTIVE &&
+            strcmp(b->accounts[i].owner, owner) == 0) {
+            return true;
+        }
+    }
+    return false;
+}
+
 static bool do_login(Session *session)
 {
     char type[LINE_LEN];
@@ -60,31 +71,40 @@ static bool do_login(Session *session)
     if (storage_load_accounts(&bank, ACCOUNTS_FILE, NULL)
         != STORAGE_OK) {
         puts("Cannot load accounts file");
+        return false;
+    }
+
+    if (!session_login(session, role, name)) {
+        puts("Login rejected");
         return true;
     }
 
-    puts(session_login(session, role, name)
-         ? "Login successful"
-         : "Login rejected");
+    if (role == ROLE_STANDARD && !has_active_account(&bank, name)) {
+        session_logout(session);
+        puts("Login rejected");
+        return true;
+    }
 
+    puts("Login successful");
     return true;
 }
 
-static void do_logout(Session *session)
+static bool do_logout(Session *session)
 {
     if (session->role == ROLE_NONE) {
         puts("Not logged in");
-        return;
+        return true;
     }
 
     if (storage_save_session(&bank, ACCOUNTS_FILE,
                              TRANSACTIONS_FILE) != STORAGE_OK) {
         puts("Save failed");
-        return;
+        return true;
     }
 
     session_logout(session);
     puts("Logged out");
+    return false;
 }
 
 static bool do_command(Session *session, const char *cmd)
@@ -264,7 +284,7 @@ int main(void)
             more = do_login(&session);
         }
         else if (strcmp(cmd, "logout") == 0) {
-            do_logout(&session);
+            more = do_logout(&session);
         }
         else if (known) {
             more = do_command(&session, cmd);
