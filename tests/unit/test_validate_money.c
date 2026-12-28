@@ -19,13 +19,13 @@ static void test_account_id(void) {
 static void test_owner(void) {
     assert(valid_owner("A") == 1);
     assert(valid_owner("Ali Veli") == 1);
-    assert(valid_owner("abcdefghijklmnopqrst") == 1);    // 20 karakter
+    assert(valid_owner("abcdefghijklmnopqrst") == 1);  
 
     assert(valid_owner("") == 0);
     assert(valid_owner("   ") == 0);
     assert(valid_owner("\t") == 0);
     assert(valid_owner("\t  ") == 0);
-    assert(valid_owner("abcdefghijklmnopqrstu") == 0);   // 21 karakter
+    assert(valid_owner("abcdefghijklmnopqrstu") == 0);  
     assert(valid_owner("Ali,Veli") == 0);
     assert(valid_owner("Ali\"Veli") == 0);
     assert(valid_owner("Ali\nVeli") == 0);
@@ -96,7 +96,7 @@ int main(void) {
    
     assert(valid_owner("A"));
     assert(valid_owner("Al"));
-    assert(valid_owner("abcdefghijklmnopqrs"));   // 19 karakter
+    assert(valid_owner("abcdefghijklmnopqrs"));  
     assert(!valid_owner("Ali\"Veli"));
     assert(!valid_owner("Ali\nVeli"));
 
