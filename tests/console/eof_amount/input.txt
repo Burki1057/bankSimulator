@@ -1,0 +1,5 @@
+login
+admin
+deposit
+Ahmet
+00001

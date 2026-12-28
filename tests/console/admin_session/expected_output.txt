@@ -1,0 +1,37 @@
+Bank Simulator
+Commands: login, logout, withdrawal, deposit,
+transfer, paybill, create, delete, disable, changeplan
+Not logged in
+Not logged in
+Unknown command
+Session type (admin/standard):
+Invalid session type
+Session type (admin/standard):
+Login successful
+Already logged in
+Name:
+Account number:
+Transaction successful
+Name:
+Account number:
+Transaction rejected
+Name:
+Account number:
+Initial balance:
+Transaction successful
+Name:
+Account number:
+Invalid account number
+Name:
+Account number:
+Amount:
+Invalid amount
+Name:
+Account number:
+Target account number:
+Invalid target account number
+Name:
+Account number:
+Company (EC/CQ/FI):
+Invalid company
+Logged out

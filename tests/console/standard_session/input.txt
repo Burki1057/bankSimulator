@@ -1,0 +1,11 @@
+login
+standard
+Ahmet
+create
+withdrawal
+00001
+200.00
+withdrawal
+00001
+300.01
+logout

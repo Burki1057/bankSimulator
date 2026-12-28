@@ -1,0 +1,8 @@
+command,account_id,target_id,owner,amount,company
+deposit,00001,,,100.00,
+transfer,00001,00002,,50.00,
+paybill,00001,,,10.00,EC
+paybill,00001,,,20.00,CQ
+paybill,00001,,,30.00,FI
+changeplan,00001,,,,
+delete,00003,,,,
