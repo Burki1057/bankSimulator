@@ -1,4 +1,4 @@
-Commit:   1e45a8e
+Commit:   3d7d266
 == test_accounts ==
 Tum accounts testleri gecti.
 == test_load ==
@@ -148,10 +148,8 @@ Random/robustness testleri basliyor (seed=42)...
 [OK] test_random_round_trip: 100/100 senaryo gecti.
 [OK] test_random_broken_file: 100/100 senaryo gecti.
 [OK] test_random_session: 200/200 senaryo gecti.
+[OK] test_random_transactions: 300/300 senaryo gecti.
 Tum random testler basariyla tamamlandi.
-== test_random_transactions ==
-PASS TC-R01
-PASS TC-R02
 == test_csv_output ==
 PASS TC-CSV01 load input
 PASS TC-CSV02 admin commands
@@ -173,4 +171,4 @@ PASS eof_target
 PASS missing_file
 PASS standard_session
 Console cases failed: 0
-Test programs: 10, failed: 0
+Test programs: 9, failed: 0
