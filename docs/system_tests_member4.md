@@ -14,4 +14,4 @@ Run on Linux with GCC 13. Repeat on Windows before submission.
 | ST-07 | Admin creates account | `login/admin/create/Ali/00009/50/logout` | `00009,Ali,A,50.00,SP,1` | Pass |
 | ST-08 | Bad account number | `login/standard/Ahmet/withdrawal/1/logout` | `Invalid account number` | Pass |
 
-The full example of specification section 4.3 is not covered: transfer and paybill are not implemented.
+Transfer and paybill operations have been implemented and are included in the system functionality. 
