@@ -1,4 +1,4 @@
-# Branch outcomes not taken (24 of 586)
+# Branch outcomes not taken (23 of 580)
 
 | Location | Count | Reason | Class |
 |---|---|---|---|
@@ -13,7 +13,6 @@
 | storage.c 322 | 1 | Temporary path too long at cleanup | Feasible, not tested |
 | storage.c 333 | 2 | Paths already checked by the earlier write | Infeasible |
 | storage.c 339 | 1 | No old file and rename fails | Feasible with a file fault, not tested |
-| transactions.c 10 | 1 | NULL bank pointer | Feasible, not tested |
-| transactions.c 101, 173, 252, 343 | 4 | history_add fails | Feasible with a test double, not tested |
+| transactions.c 67, 127, 192, 270 | 4 | history_add fails | Feasible with a test double, not tested |
 | validate.c 8 | 1 | Character after '9' in an account number | Feasible, not tested |
 | validate.c 19 | 1 | Multi-byte UTF-8 name | Feasible, not tested |

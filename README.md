@@ -217,13 +217,13 @@ The scripts are written for Windows PowerShell.
 
 | Command | What it does |
 |---|---|
-| `powershell -ExecutionPolicy Bypass -File .\run_tests.ps1` | Unit, random, CSV output and console tests. Log: `build/test_log.txt` |
-| `powershell -ExecutionPolicy Bypass -File .\run_m3_tests.ps1` | Transaction unit, integration, acceptance and random tests |
+| `powershell -ExecutionPolicy Bypass -File .\run_tests.ps1` | All automated tests: unit, integration, acceptance, random, CSV output and console. Log: `build/test_log.txt` |
+| `powershell -ExecutionPolicy Bypass -File .\run_m3_tests.ps1` | Only the transaction unit, integration, acceptance and random tests |
 | `powershell -ExecutionPolicy Bypass -File .\run_console_tests.ps1` | Console tests only |
 | `powershell -ExecutionPolicy Bypass -File .\coverage.ps1` | Statement and branch coverage with gcov |
 | `powershell -ExecutionPolicy Bypass -File .\mutation.ps1` | Runs the mutants in `mutants/` against `run_tests.ps1`. Results: `build/mutation/results.txt` |
 
-The first two commands together run all automated tests. `run_tests.ps1` deletes the `build` folder before it starts.
+`run_tests.ps1` deletes the `build` folder before it starts.
 
 A console test case is a folder in `tests/console/` with `input.txt`, `expected_output.txt` and, where needed, `accounts.csv`, `expected_accounts.csv` and `expected_transactions.csv`. Each case runs in its own folder under `build/`, so the sample data is not changed.
 
