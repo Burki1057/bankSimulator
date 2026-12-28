@@ -34,7 +34,7 @@ foreach ($json in Get-ChildItem "$root\mutants\*.json") {
     $m = Get-Content $json.FullName -Raw | ConvertFrom-Json
     $dir = New-Copy $m.id
     $path = Join-Path $dir $m.file
-    $text = [IO.File]::ReadAllText($path)
+    $text = [IO.File]::ReadAllText($path).Replace("`r`n", "`n")
 
     $count = [regex]::Matches($text, [regex]::Escape($m.find)).Count
     if ($count -ne 1) {
