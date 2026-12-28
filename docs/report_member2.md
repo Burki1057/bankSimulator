@@ -106,15 +106,15 @@
 
 ## 5. Mutation Testing (Member 2 — 3 Mutants)
 
-Baseline: Original `test_validate_money.c` and `test_accounts.c` pass (`Tum testler gecti`, `Tum accounts testleri gecti.`).
+Baseline: All unit tests pass (`Baseline: all tests pass`).
 
 | Mutant ID | Type | File | Single Intentional Change | Killing Test | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `M2-V1` | Value | `include/bank.h` | `OWNER_MAX_CHARS: 20 -> 21` | `test_validate_money.c :: test_owner` (21-char input) | Killed |
-| `M2-D1` | Decision | `src/validate.c` | `len <= 20 -> len < 20` | `test_validate_money.c :: test_owner` (20-char boundary) | Killed |
-| `M2-S1` | Statement | `src/accounts.c` | Remove `a->transaction_count++` in `account_delete` (or `account_disable`) | `test_accounts.c :: test_delete` (`assert(tx_count == 3)`) | Killed |
+| `M2-V` | Value | `include/bank.h` | `OWNER_MAX_CHARS: 20 -> 21` | `test_validate_money.c :: test_owner` (line 28: `valid_owner("abcdefghijklmnopqrstu") == 0`) | Killed |
+| `M2-D` | Decision | `src/accounts.c` | Boundary condition change on `BALANCE_MAX` check (`>` → `>=` or equivalent decision mutation rejecting `BALANCE_MAX`) | `test_accounts.c :: test_create` (line 112: `account_create(&bank, &admin_session, 2, "Veli", BALANCE_MAX) == ACC_OK`) | Killed |
+| `M2-S` | Statement | `src/accounts.c` | Remove `a->status = ACCOUNT_DISABLED;` in `account_disable` | `test_accounts.c :: test_disable` (line 169: `account_find(&bank, 1)->status == ACCOUNT_DISABLED`) | Killed |
 
-- **Initial Mutation Score (Member 2 scope):** `3 / 3 × 100 = 100%` (0 equivalent mutants, 3 killed).
+- **Mutation Score (Member 2 scope):** `3 / 3 × 100 = 100%` (0 equivalent mutants, 3 killed).
 
 ---
 
