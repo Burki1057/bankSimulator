@@ -1,0 +1,5 @@
+Bank Simulator
+Commands: login, logout, withdrawal, deposit,
+transfer, paybill, create, delete, disable, changeplan
+Session type (admin/standard):
+Cannot load accounts file

@@ -28,3 +28,21 @@ $summary = foreach ($m in $modules) { & gcov -b -c "$($m.BaseName).o" }
 $summary | Set-Content summary.txt
 $summary | ForEach-Object { Write-Host $_ }
 Pop-Location
+# main.c is measured by running the console cases
+$mainDir = Join-Path $root "build\maincov"
+if (Test-Path $mainDir) { Remove-Item $mainDir -Recurse -Force }
+New-Item -ItemType Directory -Path $mainDir | Out-Null
+Push-Location $mainDir
+foreach ($s in Get-ChildItem "$root\src\*.c") {
+    & gcc -std=c11 -O0 --coverage "-I$root\include" -c $s.FullName -o "$($s.BaseName).o"
+}
+& gcc --coverage (Get-ChildItem *.o).Name -o bank.exe
+foreach ($case in Get-ChildItem "$root\tests\console" -Directory) {
+    New-Item -ItemType Directory -Path "$($case.Name)\data" | Out-Null
+    if (Test-Path "$($case.FullName)\accounts.csv") { Copy-Item "$($case.FullName)\accounts.csv" "$($case.Name)\data" }
+    Push-Location $case.Name
+    Get-Content "$($case.FullName)\input.txt" | ..\bank.exe | Out-Null
+    Pop-Location
+}
+& gcov -b -c main.o | Select-Object -First 6
+Pop-Location

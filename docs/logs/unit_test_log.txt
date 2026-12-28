@@ -1,4 +1,4 @@
-Commit:   b8dbdff
+Commit:   1e45a8e
 == test_accounts ==
 Tum accounts testleri gecti.
 == test_load ==
@@ -160,4 +160,17 @@ PASS TC-CSV04 save session
 PASS TC-CSV05 accounts.csv content
 PASS TC-CSV06 transactions.csv content
 Failures: 0
+PASS admin_money
+PASS admin_session
+PASS cancelled_session
+PASS eof_account_number
+PASS eof_admin_name
+PASS eof_amount
+PASS eof_company
+PASS eof_login_name
+PASS eof_session_type
+PASS eof_target
+PASS missing_file
+PASS standard_session
+Console cases failed: 0
 Test programs: 10, failed: 0

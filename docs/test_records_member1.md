@@ -644,3 +644,15 @@ it passed.
 | Expected | FORMAT_ERROR at the broken line, no account loaded |
 | Actual | 100 of 100 as expected |
 | Verdict | Pass |
+
+## Console cases (tests/console)
+
+| Field | Value |
+|---|---|
+| Requirement / component | FR-01 to FR-10, FS-01, FS-03, GR-06 |
+| Level / technique | System / Output coverage |
+| Preconditions | Each case runs in its own empty folder |
+| Inputs | input.txt and accounts.csv of the case |
+| Expected | expected_output.txt and expected CSV files |
+| Actual | 12 of 12 as expected |
+| Verdict | Pass |
