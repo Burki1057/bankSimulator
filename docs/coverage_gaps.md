@@ -1,9 +1,12 @@
-# Branch outcomes not taken (23 of 580)
+# Branch outcomes not taken (27 of 590)
 
 | Location | Count | Reason | Class |
 |---|---|---|---|
 | accounts.c 62 | 1 | Bank full; needs account_count set by hand | Infeasible in normal use |
-| main.c 81 | 2 | Saving fails | Feasible with a file fault, not tested |
+| main.c 32, 33 | 3 | Owner not found among the active accounts | Feasible, not tested |
+| main.c 82 | 1 | Standard user without an active account | Feasible, not tested |
+| main.c 99 | 1 | Saving fails | Feasible with a file fault, not tested |
+| main.c 238 | 1 | Only known commands reach this comparison | Infeasible |
 | session.c 7, 24, 32 | 3 | NULL session pointer | Feasible, not tested |
 | session.c 12 | 1 | Name of 81 bytes or more (malformed UTF-8) | Feasible, not tested |
 | storage.c 24 | 1 | realloc fails | Feasible with fault injection, not tested |

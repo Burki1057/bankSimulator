@@ -38,7 +38,7 @@ git checkout -- data/accounts.csv
 - Each command and each value is entered on its own line. Enter a command first; the program then asks for its values one at a time.
 - Commands and values are case-sensitive. Extra spaces are not removed from commands, numbers or codes.
 - An invalid value ends the current command. The remaining prompts are skipped and the next line is read as a new command.
-- End of input ends the program. On Windows, press `Ctrl+Z` and then `Enter`.
+- A successful logout or the end of input ends the program. On Windows, press `Ctrl+Z` and then `Enter`.
 
 To replay a session from a file:
 
@@ -92,10 +92,10 @@ Signs, thousands separators, a decimal comma and forms such as `.5` or `12.` are
 | Message | Meaning |
 |---|---|
 | `Login successful` | The session has started. |
-| `Login rejected` | The name does not have a valid format. |
+| `Login rejected` | The name does not have a valid format, or a standard user has no active account with this name. |
 | `Already logged in` | `login` was entered during a session. |
 | `Invalid session type` | The session type is not `admin` or `standard`. |
-| `Cannot load accounts file` | `data/accounts.csv` is missing or invalid. No session is started. |
+| `Cannot load accounts file` | `data/accounts.csv` is missing or invalid. No session is started and the program ends. |
 | `Not logged in` | The command needs a session. |
 | `Not authorized` | The command is for administrators only. |
 | `Invalid account number` | Wrong account number format. |
@@ -104,7 +104,7 @@ Signs, thousands separators, a decimal comma and forms such as `.5` or `12.` are
 | `Invalid amount` | Wrong amount format. |
 | `Transaction successful` | The command was accepted. |
 | `Transaction rejected` | The command broke a banking rule. No data changed. |
-| `Logged out` | Both files were saved and the session ended. |
+| `Logged out` | Both files were saved and the session ended. The program ends. |
 | `Save failed` | A file could not be saved. The session stays open. |
 | `Session cancelled` | Input ended during a session. Nothing was saved. |
 | `Unknown command` | The line is not a command. |
@@ -240,8 +240,6 @@ A console test case is a folder in `tests/console/` with `input.txt`, `expected_
 
 ## Known limitations
 
-- A standard login checks the format of the name but does not check that an account with this name exists. Money commands on accounts of other owners are still rejected.
-- `logout` ends the session but not the program. The program ends when the input ends.
 - Input lines longer than 254 characters are split.
 - Names are compared byte by byte. In a Windows console or pipe, names with non-ASCII letters may not match the names in a UTF-8 file.
 - If `accounts.csv` is replaced and replacing `transactions.csv` then fails, the accounts file stays updated.
