@@ -1,11 +1,21 @@
 # Software Quality Assurance Final Project Report — C11 Banking Simulator
 
 **Course:** Software Quality Assurance  
-**Repository:** `Burki1057/bankSimulator` (`main` final submission snapshot)  
-**Team Members:**  
-- **Member 1 (Belkız Özmuş — `belkizozmus`):** File Handling, Storage, Output Coverage, Basic Block Coverage, Automation (`storage.c`, `run_tests.ps1`, `run_console_tests.ps1`, `coverage.ps1`, `mutation.ps1`)  
+**Repository:** `Burki1057/bankSimulator` (`main` final submission snapshot)
+
+### Team Members
+
+| Role | Full Name | Student ID | GitHub Handle |
+|---|---|---|---|
+| Member 1 | Belkız Özmüş | 439187 | `belkizozmus` |
+| Member 2 | Selma Kaplan | 439173 | `selma-kaplan` |
+| Member 3 | Burak Öztürk | 439186 | `Burki1057` |
+| Member 4 | Şifa Sarısakal | 443763 | `Sifa-sarisakal` |
+
+**Member Responsibilities:**  
+- **Member 1 (Belkız Özmüş — `belkizozmus`):** File Handling, Storage, Output Coverage, Basic Block Coverage, Automation (`storage.c`, `run_tests.ps1`, `run_console_tests.ps1`, `coverage.ps1`, `mutation.ps1`)  
 - **Member 2 (Selma Kaplan — `selma-kaplan`):** Input Validation, Money Parsing, Account Management, Condition & Loop Coverage, Regression & Random Testing Coordination (`validate.c`, `money.c`, `accounts.c`)  
-- **Member 3 (Burak — `Burki1057`):** Monetary Transactions, Integration/Gray-Box Testing, Acceptance Testing, Data Flow Coverage, Mutation & Failure Consolidation (`transactions.c`, `run_m3_tests.ps1`)  
+- **Member 3 (Burak Öztürk — `Burki1057`):** Monetary Transactions, Integration/Gray-Box Testing, Acceptance Testing, Data Flow Coverage, Mutation & Failure Consolidation (`transactions.c`, `run_m3_tests.ps1`)  
 - **Member 4 (Şifa Sarısakal — `Sifa-sarisakal`):** Session Management, Console UI, System Testing, Path Coverage (`session.c`, `main.c`)  
 
 ---
